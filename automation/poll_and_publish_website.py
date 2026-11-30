@@ -177,12 +177,12 @@ def _consume_guidance(path):
     return text or None
 
 
-def _git(*args):
+def _git(*args, timeout=30):
     """Run a git command in the website repo; returns CompletedProcess or None."""
     try:
         return subprocess.run(
             ["git", *args], cwd=PROJECT_ROOT, capture_output=True, text=True,
-            timeout=30, creationflags=NO_WINDOW,
+            timeout=timeout, creationflags=NO_WINDOW,
         )
     except (subprocess.SubprocessError, OSError) as e:
         log(f"! git {' '.join(args)} failed to run ({e})")
@@ -192,6 +192,44 @@ def _git(*args):
 def git_head():
     proc = _git("rev-parse", "HEAD")
     return proc.stdout.strip() if proc is not None and proc.returncode == 0 else None
+
+
+def sync_with_github():
+    """Merge anything new on GitHub's main into local master before publishing.
+
+    Other automations (the social-graphic uploader) commit straight to main, and
+    the publisher's `git push` is then rejected (2026-11-24, Century Communities
+    article). Done here rather than by the publisher so its allowed git commands
+    stay as narrow as they are.
+
+    Never rebases or forces. A pull that can't complete cleanly is backed out and
+    logged, and the publish carries on -- a rejected push still gets flagged.
+    Returns True only when local master now includes GitHub's main."""
+    branch = _git("rev-parse", "--abbrev-ref", "HEAD")
+    branch = branch.stdout.strip() if branch is not None and branch.returncode == 0 else ""
+    if branch != "master":
+        log(f"! not pulling from GitHub: repo is on '{branch}', not master")
+        return False
+
+    def merge_in_progress():
+        proc = _git("rev-parse", "-q", "--verify", "MERGE_HEAD")
+        return proc is not None and proc.returncode == 0
+
+    if merge_in_progress():
+        log("! not pulling from GitHub: an unfinished merge is already in the repo")
+        return False
+
+    # --no-rebase / --ff override a global pull.rebase or pull.ff=only setting;
+    # a rebase would refuse to run whenever any tracked file has local edits.
+    proc = _git("pull", "--no-rebase", "--ff", "--no-edit", "origin", "main", timeout=90)
+    if proc is not None and proc.returncode == 0:
+        return True
+
+    err = (f"{proc.stdout}\n{proc.stderr}".strip()[-500:]) if proc is not None else "no result"
+    log(f"! pull from GitHub failed, publishing without it: {err}")
+    if merge_in_progress():  # ours -- none existed before the pull
+        _git("merge", "--abort")
+    return False
 
 
 def git_publish_evidence(head_before):
@@ -274,6 +312,7 @@ def publish_one(path):
         "--max-budget-usd", MAX_BUDGET_USD,
         "--no-session-persistence",
     ]
+    sync_with_github()  # before head_before, so a merge isn't counted as the publish
     log(f"-> invoking claude for {path.name}")
     head_before = git_head()
     try:

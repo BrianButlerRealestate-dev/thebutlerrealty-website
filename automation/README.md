@@ -187,6 +187,20 @@ memory is released the moment it exits. Running the check 3x/day vs. hourly
 makes no difference to RAM or cost when idle; it only changes how long an
 approved article waits before going live (up to ~8 hours instead of up to 1).
 
+## Pulls from GitHub before publishing (added 2026-11-30)
+
+Before each file, the poller runs `sync_with_github()`: a merge pull of
+GitHub's `main` into local `master`. Without it, any commit another automation
+puts on `main` (the social-graphic uploader) makes the publisher's push fail,
+which happened on 2026-11-24 with the Century Communities article.
+
+- The script does the pull, so the publisher's allowed git commands are unchanged.
+- It never rebases or forces. If the pull conflicts or would overwrite a local
+  edit, it backs out, logs `pull from GitHub failed`, and publishes anyway.
+- It skips the pull if the repo isn't on `master` or has an unfinished merge.
+- A commit landing on `main` *during* a publish can still reject that push.
+  It gets flagged as before.
+
 ## If a file gets flagged instead of published
 
 Same philosophy as the render watcher: website-publisher stops and flags
