@@ -78,9 +78,20 @@ CLAUDE_BIN = _find_claude()
 # something outside its documented job, the tool call is denied
 # automatically (headless = no prompt to approve it) instead of silently
 # running.
+WEBSITE_REPO = "C:/Users/ocard/Documents/BrianMasterDocs/00_Systems/website"
 ALLOWED_TOOLS = (
     "Task Read Write Edit Grep Glob "
-    "Bash(git status:*) Bash(git add:*) Bash(git commit:*) Bash(git push:*)"
+    "Bash(git status:*) Bash(git add:*) Bash(git commit:*) Bash(git push:*) "
+    # Read-only git (added 2026-12-02 after the Florence/San Tan Valley Local Events runs
+    # were blocked 12 times trying to check repo state and verify their own commit):
+    "Bash(git fetch:*) Bash(git log:*) Bash(git diff:*) Bash(git show:*) "
+    # git -C <this repo> forms, exact path only. No blanket `git -C`, which would also
+    # permit reset --hard and friends.
+    f'Bash(git -C "{WEBSITE_REPO}" status:*) Bash(git -C "{WEBSITE_REPO}" log:*) '
+    f'Bash(git -C "{WEBSITE_REPO}" diff:*) Bash(git -C "{WEBSITE_REPO}" fetch:*) '
+    f'Bash(git -C "{WEBSITE_REPO}" show:*) '
+    # Read-only page check of the live site.
+    "WebFetch(domain:thebutlerrealty.com)"
 )
 
 MAX_BUDGET_USD = "3.00"
