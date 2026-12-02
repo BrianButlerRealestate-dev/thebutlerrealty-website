@@ -39,7 +39,8 @@ Each pass:
    permission prompt.
 3. Records the outcome in `content-queue-articles/.processed.json` so the
    file is never re-published automatically, and appends full detail to
-   `content-queue-articles/publish-automation.log`.
+   `content-queue-articles/publish-automation.log`. If that history file is
+   damaged, nothing publishes and each poll notifies until it is repaired.
 4. Fires one Windows toast notification per poll run summarizing what
    happened. If nothing new was found, the script exits silently -- no
    notification, no Claude invocation, no log line.

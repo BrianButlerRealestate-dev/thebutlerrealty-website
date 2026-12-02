@@ -78,31 +78,36 @@ CLAUDE_BIN = _find_claude()
 # something outside its documented job, the tool call is denied
 # automatically (headless = no prompt to approve it) instead of silently
 # running.
-WEBSITE_REPO = "C:/Users/ocard/Documents/BrianMasterDocs/00_Systems/website"
-ALLOWED_TOOLS = (
-    "Task Read Write Edit Grep Glob "
-    "Bash(git status:*) Bash(git add:*) Bash(git commit:*) Bash(git push:*) "
-    # Read-only git (added 2026-12-02 after the Florence/San Tan Valley Local Events runs
-    # were blocked 12 times trying to check repo state and verify their own commit):
-    "Bash(git fetch:*) Bash(git log:*) Bash(git diff:*) Bash(git show:*) "
-    # git -C <this repo> forms, exact path only. No blanket `git -C`, which would also
-    # permit reset --hard and friends.
-    f'Bash(git -C "{WEBSITE_REPO}" status:*) Bash(git -C "{WEBSITE_REPO}" log:*) '
-    f'Bash(git -C "{WEBSITE_REPO}" diff:*) Bash(git -C "{WEBSITE_REPO}" fetch:*) '
-    f'Bash(git -C "{WEBSITE_REPO}" show:*) '
-    # Read-only page check of the live site.
-    "WebFetch(domain:thebutlerrealty.com)"
+WEBSITE_REPO = PROJECT_ROOT.as_posix()
+_GIT_C = f'git -C "{WEBSITE_REPO}"'  # this repo only; a blanket `git -C` would allow reset --hard
+# Git checks (added 2026-12-02 after the Florence/San Tan Valley Local Events runs
+# were blocked 12 times trying to check repo state and verify their own commit).
+# fetch is listed as exact commands: a wildcard would allow --upload-pack, which
+# runs another program.
+_FETCHES = ("fetch", "fetch origin", "fetch -q origin", "fetch origin main")
+ALLOWED_TOOLS = " ".join([
+    "Task Read Write Edit Grep Glob",
+    "Bash(git status:*) Bash(git add:*) Bash(git commit:*)",
+    "Bash(git push origin master:main)",  # exact, so no --force
+    "Bash(git log:*) Bash(git diff:*) Bash(git show:*)",
+    *(f"Bash({_GIT_C} {cmd}:*)" for cmd in ("status", "log", "diff", "show")),
+    *(f"Bash({git} {cmd})" for git in ("git", _GIT_C) for cmd in _FETCHES),
+    # Live-site check by the top-level session; website-publisher has no WebFetch.
+    "WebFetch(domain:thebutlerrealty.com)",
+])
+# Deny beats allow, including anything broader in a settings file. --output would
+# let log/diff/show write files.
+DISALLOWED_TOOLS = (
+    "Bash(git *--output*) Bash(git *--upload-pack*) "
+    "Bash(git push *--force*) Bash(git push -f*) Bash(git push * -f*) Bash(git push *+*)"
 )
 
 MAX_BUDGET_USD = "3.00"
 TIMEOUT_SECONDS = 900
 MIN_FILE_AGE_SECONDS = 120  # skip files still possibly being written by the scheduled task
 
-# website-publisher's own spec ends every successful run with a real
-# `git push origin master:main` and reports the final slug/URL -- look for
-# either as evidence of a completed publish.
+# website-publisher reports the final slug/URL; picked up for the notification.
 URL_RE = re.compile(r"https://thebutlerrealty\.com/community-news/[^\s`\"')]+")
-PUSH_OK_RE = re.compile(r"\b[0-9a-f]{7,40}\.\.[0-9a-f]{7,40}\s+master\s*->\s*main\b|Everything up-to-date")
 
 # Windows-only; harmless no-op flag value if this ever ran elsewhere.
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
@@ -116,18 +121,27 @@ def log(message):
 
 
 def load_state():
+    """The publish history, or None if the file exists but can't be trusted.
+
+    Never fall back to an empty history there: every .md in the queue would look
+    new and be published again."""
     if not STATE_FILE.exists():
         return {"processed": {}}
     try:
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
-    except (json.JSONDecodeError, OSError) as e:
-        log(f"! Could not read {STATE_FILE.name} ({e}) -- starting fresh, nothing lost since "
-            f"nothing is deleted, only appended.")
-        return {"processed": {}}
+        state = json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        if not isinstance(state, dict) or not isinstance(state.get("processed"), dict):
+            raise ValueError("no 'processed' table")
+    except (ValueError, OSError) as e:
+        log(f"! Could not read {STATE_FILE.name} ({e}) -- publishing nothing until it is repaired")
+        return None
+    return state
 
 
 def save_state(state):
-    STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    # Write beside it, then swap, so a crash mid-write can't leave half a file.
+    tmp = STATE_FILE.with_name(STATE_FILE.name + ".tmp")
+    tmp.write_text(json.dumps(state, indent=2), encoding="utf-8")
+    os.replace(tmp, STATE_FILE)
 
 
 def _edited_since_flag(path, entry):
@@ -161,9 +175,11 @@ def find_new_files(state):
             status = entry.get("status") if isinstance(entry, dict) else entry
             if status not in ("flagged", "error"):
                 continue  # success (or anything else terminal) -- never re-touch
-            if not _edited_since_flag(path, entry):
+            never_ran = isinstance(entry, dict) and entry.get("retry")
+            if not never_ran and not _edited_since_flag(path, entry):
                 continue  # still flagged, still untouched -- don't re-spend on it
-            log(f"re-checking previously {status} file (edited since the flag): {path.name}")
+            why = "claude never started" if never_ran else "edited since the flag"
+            log(f"re-checking previously {status} file ({why}): {path.name}")
         age = now - path.stat().st_mtime
         if age < MIN_FILE_AGE_SECONDS:
             log(f"skip (too fresh, {int(age)}s old, waiting for the scheduled task to finish writing): {path.name}")
@@ -319,6 +335,7 @@ def publish_one(path):
         CLAUDE_BIN, "-p", prompt,
         "--output-format", "json",
         "--allowedTools", ALLOWED_TOOLS,
+        "--disallowedTools", DISALLOWED_TOOLS,
         "--permission-mode", "default",
         "--max-budget-usd", MAX_BUDGET_USD,
         "--no-session-persistence",
@@ -335,6 +352,12 @@ def publish_one(path):
         log(f"! {path.name}: timed out after {TIMEOUT_SECONDS}s")
         return {"status": "error", "needs_input": True,
                 "summary": f"Timed out after {TIMEOUT_SECONDS}s"}
+    except OSError as e:  # claude.exe missing or unable to start
+        log(f"! {path.name}: could not start claude at {CLAUDE_BIN} ({e})")
+        if guidance:  # never delivered, so put it back for the retry
+            (GUIDANCE_DIR / f"{path.name}.txt").write_text(guidance, encoding="utf-8")
+        return {"status": "error", "needs_input": True, "retry": True,
+                "summary": f"Could not start claude, will retry next poll: {e}"}
 
     if proc.returncode != 0:
         stderr_tail = proc.stderr.strip()[-1000:]
@@ -505,6 +528,11 @@ def count_unpushed_commits():
 def main():
     CONTENT_QUEUE.mkdir(exist_ok=True)
     state = load_state()
+    if state is None:
+        notify_summary([("(publish history)", {
+            "status": "error",
+            "summary": f"{STATE_FILE.name} is damaged. Nothing will publish until it is repaired."})])
+        return 1
     new_files = find_new_files(state)
 
     if not new_files:

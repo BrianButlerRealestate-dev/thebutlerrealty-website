@@ -176,5 +176,53 @@ class SyncWithGithubTests(unittest.TestCase):
     classify = PublishStatusTests.classify
 
 
+class FailureHandlingTests(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        queue = Path(tmp.name)
+        (queue / ".guidance").mkdir()
+        self.patch("CONTENT_QUEUE", queue)
+        self.patch("STATE_FILE", queue / ".processed.json")
+        self.patch("GUIDANCE_DIR", queue / ".guidance")
+        self.patch("log", lambda message: None)
+        self.patch("sync_with_github", lambda: True)
+        self.patch("MIN_FILE_AGE_SECONDS", -1)
+        self.article = queue / "article.md"
+        self.article.write_text("x")
+
+    def patch(self, name, value):
+        self.addCleanup(setattr, poller, name, getattr(poller, name))
+        setattr(poller, name, value)
+
+    def test_damaged_history_publishes_nothing(self):
+        notices, published = [], []
+        self.patch("notify_summary", notices.extend)
+        self.patch("publish_one", published.append)
+        for damaged in ("{not json", "[]", "{}"):
+            poller.STATE_FILE.write_text(damaged)
+            self.assertEqual(poller.main(), 1)
+            self.assertEqual(poller.STATE_FILE.read_text(), damaged)
+        self.assertEqual(published, [])
+        self.assertEqual(len(notices), 3)
+
+    def test_history_round_trips(self):
+        state = {"processed": {"article.md": {"status": "success"}}}
+        poller.save_state(state)
+        self.assertEqual(poller.load_state(), state)
+        self.assertEqual(poller.find_new_files(state), [])
+
+    def test_claude_not_starting_keeps_guidance_and_retries(self):
+        self.patch("CLAUDE_BIN", str(poller.CONTENT_QUEUE / "missing.exe"))
+        self.patch("git_head", lambda: None)
+        guidance = poller.GUIDANCE_DIR / "article.md.txt"
+        guidance.write_text("use slug b")
+        entry = poller.publish_one(self.article)
+        self.assertEqual(entry["status"], "error")
+        self.assertEqual(guidance.read_text(), "use slug b")
+        entry["processed_at"] = "2999-01-01T00:00:00+00:00"  # file not edited since
+        self.assertEqual(poller.find_new_files({"processed": {"article.md": entry}}), [self.article])
+
+
 if __name__ == "__main__":
     unittest.main()
