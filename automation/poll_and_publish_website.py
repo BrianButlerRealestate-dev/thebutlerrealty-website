@@ -80,6 +80,10 @@ CLAUDE_BIN = _find_claude()
 # running.
 WEBSITE_REPO = PROJECT_ROOT.as_posix()
 _GIT_C = f'git -C "{WEBSITE_REPO}"'  # this repo only; a blanket `git -C` would allow reset --hard
+# The same repo as Git Bash spells it (/c/Users/...), which the 2026-12-02 Florence run
+# used unquoted. Rules match the command text, so each spelling needs its own.
+_MSYS_REPO = re.sub(r"^([A-Za-z]):", lambda m: "/" + m[1].lower(), WEBSITE_REPO)
+_GIT_C_FORMS = (_GIT_C, f"git -C {_MSYS_REPO}", f'git -C "{_MSYS_REPO}"')
 # Git checks (added 2026-12-02 after the Florence/San Tan Valley Local Events runs
 # were blocked 12 times trying to check repo state and verify their own commit).
 # fetch is listed as exact commands: a wildcard would allow --upload-pack, which
@@ -90,9 +94,9 @@ ALLOWED_TOOLS = " ".join([
     "Bash(git status:*) Bash(git add:*) Bash(git commit:*)",
     "Bash(git push origin master:main)",  # exact, so no --force
     "Bash(git log:*) Bash(git diff:*) Bash(git show:*)",
-    *(f"Bash({_GIT_C} {cmd}:*)" for cmd in ("status", "log", "diff", "show")),
-    *(f"Bash({git} {cmd})" for git in ("git", _GIT_C) for cmd in _FETCHES),
-    # Live-site check by the top-level session; website-publisher has no WebFetch.
+    *(f"Bash({git} {cmd}:*)" for git in _GIT_C_FORMS for cmd in ("status", "log", "diff", "show")),
+    *(f"Bash({git} {cmd})" for git in ("git", *_GIT_C_FORMS) for cmd in _FETCHES),
+    # Live-site check.
     "WebFetch(domain:thebutlerrealty.com)",
 ])
 # Deny beats allow, including anything broader in a settings file. --output would
@@ -324,7 +328,11 @@ def decide_run(is_error, committed, pushed, result_text):
 def publish_one(path):
     """Invoke the website-publisher subagent headlessly for a single hand-off file."""
     guidance = _consume_guidance(path)
-    prompt = f"Use the website-publisher subagent to publish content-queue-articles/{path.name}."
+    prompt = (
+        f"Use the website-publisher subagent to publish content-queue-articles/{path.name}."
+        " For you and the subagent: run one git command per Bash call, never chain with"
+        " && or ;, never use curl, and check live pages with WebFetch."
+    )
     if guidance:
         prompt += (
             " Brian directly answered the stop-and-ask flag from the previous run on "
