@@ -1,3 +1,7 @@
+/qr/home-worth  /home-value?utm_source=print&utm_medium=qr&utm_campaign=home-worth  302
+/qr/contact     /contact?utm_source=print&utm_medium=qr&utm_campaign=agent-card  302
+/qr/market      /market-updates?utm_source=print&utm_medium=qr&utm_campaign=market-update  302
+/qr/buyers      /buyers?utm_source=print&utm_medium=qr&utm_campaign=buyer-guide  302
 /automation/*  /404.html  404!
 /about    /about.html    200
 /buyers   /buyers.html   200

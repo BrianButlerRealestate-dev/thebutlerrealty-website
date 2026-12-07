@@ -361,6 +361,7 @@ document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('href')=
           body: new URLSearchParams(formData).toString()
         });
         if (response.ok) {
+          if (window.tbrTrackLead) window.tbrTrackLead('contact');
           contactForm.style.display = 'none';
           contactSuccess.style.display = 'block';
         } else { throw new Error('Failed'); }

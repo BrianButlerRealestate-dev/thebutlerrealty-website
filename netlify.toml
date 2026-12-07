@@ -1,6 +1,27 @@
 [build]
   publish = "."
 
+# QR short links for print materials (mirrored in _redirects)
+[[redirects]]
+  from = "/qr/home-worth"
+  to = "/home-value?utm_source=print&utm_medium=qr&utm_campaign=home-worth"
+  status = 302
+
+[[redirects]]
+  from = "/qr/contact"
+  to = "/contact?utm_source=print&utm_medium=qr&utm_campaign=agent-card"
+  status = 302
+
+[[redirects]]
+  from = "/qr/market"
+  to = "/market-updates?utm_source=print&utm_medium=qr&utm_campaign=market-update"
+  status = 302
+
+[[redirects]]
+  from = "/qr/buyers"
+  to = "/buyers?utm_source=print&utm_medium=qr&utm_campaign=buyer-guide"
+  status = 302
+
 # Pretty URL redirects
 [[redirects]]
   from = "/automation/*"

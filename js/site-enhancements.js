@@ -122,6 +122,7 @@
           body: new URLSearchParams(formData).toString()
         });
         if (response.ok) {
+          window.tbrTrackLead(opts.form.getAttribute('name'));
           opts.formWrap.classList.add('hidden');
           opts.success.classList.remove('hidden');
           var a = document.createElement('a');
@@ -157,6 +158,25 @@
     if (fresh) { try { sessionStorage.setItem('tbrUtm', JSON.stringify(stored)); } catch (e) { /* ignore */ } }
     return out;
   }
+  // Store UTMs on landing, so they survive browsing to another page before submitting.
+  currentUtms();
+
+  /* ==================== LEAD CONVERSION EVENTS ====================
+     Called by each form handler only after its POST succeeds. Tracking errors are
+     swallowed so a blocked or missing tag never breaks the success screen. */
+  window.tbrTrackLead = function (formName) {
+    try {
+      if (typeof window.gtag === 'function') {
+        var params = currentUtms();
+        params.form_name = formName;
+        window.gtag('event', 'generate_lead', params);
+      }
+    } catch (e) { /* ignore */ }
+    try {
+      if (typeof window.fbq === 'function') window.fbq('track', 'Lead');
+    } catch (e) { /* ignore */ }
+  };
+
   document.addEventListener('submit', function (e) {
     var form = e.target;
     if (!form || !form.querySelector || !form.querySelector('input[name="page"]')) return;

@@ -894,6 +894,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
                 });
 
                 if (response.ok) {
+                    if (window.tbrTrackLead) window.tbrTrackLead('home-value');
                     formWrapper.classList.add('hidden');
                     formSuccess.classList.add('active');
                 } else {
