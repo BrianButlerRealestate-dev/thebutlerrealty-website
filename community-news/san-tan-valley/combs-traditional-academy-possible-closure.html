@@ -26,6 +26,8 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css?v=202611151900">
+<link rel="stylesheet" href="../../redesign.css?v=202612112010">
+<script>if(/[?&]slots=1/.test(location.search))document.documentElement.classList.add('show-slots');</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FZ7XDDN5"></script>
@@ -111,20 +113,13 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 }
 </script>
 </head>
-<body>
-<div class="floating-watermark" id="floatingWatermark">
-  <div class="fw-layer fw-dark"></div>
-  <div class="fw-layer fw-light active"></div>
-</div>
+<body class="rd">
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="../../index.html" class="nav-brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="../../images/butler-icon-white.png" alt="Brian Butler" style="height:34px;width:auto;"><span style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);">Brian Butler</span>
       <img src="../../images/exp-white-clean.png" alt="eXp Realty" style="height:28px;width:auto;opacity:0.9;">
     </a>
-    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
     <ul class="nav-links">
       <li><a href="../../search.html">Search Homes</a></li>
       <li><a href="../../buyers.html">Buyers</a></li>
@@ -147,58 +142,66 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
       </li>
       <li><a href="../../contact.html" class="nav-cta">Contact</a></li>
     </ul>
+    <div class="nav-phone">
+      <a class="call" href="tel:4808109255" aria-label="Call 480-810-9255"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>480-810-9255</span></a>
+      <a class="sms" href="sms:+14808109255" aria-label="Text 480-810-9255">Text</a>
+    </div>
+    <button type="button" class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <main>
 
 <section class="page-hero">
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#143A55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#0F2D45" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg>
   <h1>J.O. Combs District Weighs Closing the Combs Traditional Academy Campus</h1>
   <p>The district is considering the change for the 2027-28 school year. The board has not voted.</p>
 </section>
 
-<section class="section section-alt">
-  <div class="container" style="max-width:800px;">
+<section class="section guide-wrap">
+  <div class="container guide">
 
     <!-- Breadcrumb -->
-    <div style="margin-bottom:32px;font-size:0.875rem;color:var(--gray-500);">
-      <a href="../../community-news.html" style="color:var(--accent);text-decoration:none;">Community News</a>
-      <span style="margin:0 8px;">/</span>
-      <a href="../san-tan-valley.html" style="color:var(--accent);text-decoration:none;">San Tan Valley</a>
-      <span style="margin:0 8px;">/</span>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../community-news.html">Community News</a>
+      <span>/</span>
+      <a href="../san-tan-valley.html">San Tan Valley</a>
+      <span>/</span>
       <span>Combs Traditional Academy Possible Closure</span>
-    </div>
+    </nav>
 
     <!-- Meta -->
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
-      <span style="background:var(--accent);color:var(--white);font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em;">San Tan Valley Education</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">October 27, 2026</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">&bull; By Brian Butler, REALTOR&reg;</span>
+    <div class="meta">
+      <span class="chip">San Tan Valley Education</span>
+      <span>October 27, 2026</span>
+      <span>&bull; By Brian Butler, REALTOR&reg;</span>
     </div>
 
     <!-- Article -->
     <article>
-      <h2 style="font-size:1.75rem;line-height:1.3;margin-bottom:24px;color:var(--primary);">J.O. Combs District Weighs Closing the Combs Traditional Academy Campus</h2>
+      <h2>J.O. Combs District Weighs Closing the Combs Traditional Academy Campus</h2>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">The Proposal</h3>
+      <h3>The Proposal</h3>
 
-      <p style="font-size:1.05rem;line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The J.O. Combs Unified School District is considering closing the Combs Traditional Academy (CTA) campus and moving Combs Center for Success (CCFS) into its own building at Combs High School, starting in the 2027-28 school year. Superintendent Toby Haugen presented the recommendation at the Governing Board's Oct. 14 information session. The board has not voted.</p>
+      <p>The J.O. Combs Unified School District is considering closing the Combs Traditional Academy (CTA) campus and moving Combs Center for Success (CCFS) into its own building at Combs High School, starting in the 2027-28 school year. Superintendent Toby Haugen presented the recommendation at the Governing Board's Oct. 14 information session. The board has not voted.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Options for CTA</h3>
+      <h3>Options for CTA</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Haugen offered two options: students enroll in other district schools, or the program moves to one elementary campus and operates as a school within a school. Board member Lisa Horne proposed a third: converting an existing elementary school into CTA while keeping that school's principal and staff. The district's other elementary schools are Ellsworth, Harmon, Simonton, and Ranch.</p>
+      <p>Haugen offered two options: students enroll in other district schools, or the program moves to one elementary campus and operates as a school within a school. Board member Lisa Horne proposed a third: converting an existing elementary school into CTA while keeping that school's principal and staff. The district's other elementary schools are Ellsworth, Harmon, Simonton, and Ranch.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Enrollment</h3>
+      <h3>Enrollment</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">CTA had 187 students in kindergarten through sixth grade as of Oct. 12. The district registered 317 kindergartners in 2021 and 203 in 2026, and 224 seniors graduated in May, compared with 297 in 2021. Most district schools are under half capacity, except Ranch Elementary and Combs High School.</p>
+      <p>CTA had 187 students in kindergarten through sixth grade as of Oct. 12. The district registered 317 kindergartners in 2021 and 203 in 2026, and 224 seniors graduated in May, compared with 297 in 2021. Most district schools are under half capacity, except Ranch Elementary and Combs High School.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">The Combs Center for Success Move</h3>
+      <h3>The Combs Center for Success Move</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">CCFS is an online and in-person alternative school that shares the CTA campus. Haugen believes the target is the &ldquo;500 building&rdquo; at Combs High School, which has its own entrance and parking lot. Students who ride the bus home currently leave about 30 minutes early; Haugen said the move would give them a full school day.</p>
+      <p>CCFS is an online and in-person alternative school that shares the CTA campus. Haugen believes the target is the &ldquo;500 building&rdquo; at Combs High School, which has its own entrance and parking lot. Students who ride the bus home currently leave about 30 minutes early; Haugen said the move would give them a full school day.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Budget Figures</h3>
+      <h3>Budget Figures</h3>
 
-      <ul style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;padding-left:24px;">
+      <ul>
         <li>State funding is $5,215 per student. The district budgeted for 3,470 students, but the state projects funding for 3,329, a 141-student gap worth about $735,000.</li>
         <li>A roughly $350,000 swing from online students leaves a shortfall of about $135,000 this school year, which the district's carry-forward fund can cover.</li>
         <li>CTA salaries and benefits cost just under $1.1 million, while state funding for its 187 students is about $975,000, a gap of just under $120,000.</li>
@@ -207,28 +210,28 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
         <li>Voters rejected a district bond last November, 2,952 to 3,495.</li>
       </ul>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">The Campus Property</h3>
+      <h3>The Campus Property</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The district is having the CTA campus appraised, with results expected by the end of that week. Voters approved selling the property in a May 2009 special election. Haugen said there is interest in leasing part or all of the campus, and some talk of buying it.</p>
+      <p>The district is having the CTA campus appraised, with results expected by the end of that week. Voters approved selling the property in a May 2009 special election. Haugen said there is interest in leasing part or all of the campus, and some talk of buying it.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Other Options Reviewed</h3>
+      <h3>Other Options Reviewed</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Closing Ellsworth would cost about $310,000 more per year; closing Harmon, about $194,000 more; closing Simonton would save about $14,000. Closing any of them would require two to four more buses and drivers for students who now walk. Ranch was excluded because it sits on state trust land under a long lease. Employee contracts allow up to 10 unpaid furlough days, with savings ranging from $7,000 to more than $1 million depending on who is furloughed and how many days.</p>
+      <p>Closing Ellsworth would cost about $310,000 more per year; closing Harmon, about $194,000 more; closing Simonton would save about $14,000. Closing any of them would require two to four more buses and drivers for students who now walk. Ranch was excluded because it sits on state trust land under a long lease. Employee contracts allow up to 10 unpaid furlough days, with savings ranging from $7,000 to more than $1 million depending on who is furloughed and how many days.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Board and Public Input</h3>
+      <h3>Board and Public Input</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Board President Shelly Hargis asked for a cost breakdown if CTA took over another elementary school and suggested piloting a school within a school for one or two years. Haugen plans to survey CTA families and Harmon-area families, and possibly the whole district. Nine people spoke during public comment; most asked the board to keep the principal and staff together, and several urged moving the school to another campus or expanding it to eighth grade.</p>
+      <p>Board President Shelly Hargis asked for a cost breakdown if CTA took over another elementary school and suggested piloting a school within a school for one or two years. Haugen plans to survey CTA families and Harmon-area families, and possibly the whole district. Nine people spoke during public comment; most asked the board to keep the principal and staff together, and several urged moving the school to another campus or expanding it to eighth grade.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">What Happens Next</h3>
+      <h3>What Happens Next</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The earliest possible vote is Nov. 4, and any closure action would have to name the campus and the chosen option. Staffing plans for next year begin in December and January, families are asked in January and February whether they plan to return, and March 15 is the earliest the district can issue teacher and administrator contracts. Meetings: Wednesday, Nov. 4 at 5:30 p.m. (regular); Thursday, Dec. 3 (special); Wednesday, Dec. 9 at 5:30 p.m. (regular), all in the governing board room at the district office, 43371 N. Kenworthy Road. Speakers fill out a speaker form before the meeting and get three minutes. Questions go to the district office at (480) 987-5300.</p>
+      <p>The earliest possible vote is Nov. 4, and any closure action would have to name the campus and the chosen option. Staffing plans for next year begin in December and January, families are asked in January and February whether they plan to return, and March 15 is the earliest the district can issue teacher and administrator contracts. Meetings: Wednesday, Nov. 4 at 5:30 p.m. (regular); Thursday, Dec. 3 (special); Wednesday, Dec. 9 at 5:30 p.m. (regular), all in the governing board room at the district office, 43371 N. Kenworthy Road. Speakers fill out a speaker form before the meeting and get three minutes. Questions go to the district office at (480) 987-5300.</p>
 
-      <p style="line-height:1.6;color:var(--gray-500);font-size:0.85rem;font-style:italic;margin-top:32px;">Source: SanTanValley.com, &ldquo;J.O. Combs District Weighs Closing the Combs Traditional Academy Campus&rdquo; (Oct. 23, 2026).</p>
+      <p>Source: SanTanValley.com, &ldquo;J.O. Combs District Weighs Closing the Combs Traditional Academy Campus&rdquo; (Oct. 23, 2026).</p>
     </article>
 
     <!-- Back link -->
-    <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--gray-200);">
-      <a href="../san-tan-valley.html" style="color:var(--accent);font-weight:600;font-size:0.9rem;text-decoration:none;">&larr; Back to San Tan Valley News</a>
+    <div class="back">
+      <a href="../san-tan-valley.html" class="text-link">&larr; Back to San Tan Valley News</a>
     </div>
 
   </div>
@@ -274,7 +277,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 0;">
-    <img src="../../images/hud-realtor-mls-white.png" alt="Equal Housing Opportunity | REALTOR | MLS" style="height:40px;width:auto;">
+    <img src="../../images/compliance-badge-horizontal-white.svg" class="compliance-badge" alt="Equal Housing Opportunity | REALTOR" width="124" height="64">
   </div>
   <div class="footer-bottom">
     &copy; 2026 Brian Butler | REALTOR&reg; | eXp Realty | License # SA701819000. Information deemed reliable but not guaranteed.

@@ -26,6 +26,8 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=202611151900">
+<link rel="stylesheet" href="../redesign.css?v=202612112010">
+<script>if(/[?&]slots=1/.test(location.search))document.documentElement.classList.add('show-slots');</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FZ7XDDN5"></script>
@@ -160,20 +162,13 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 }
 </style>
 </head>
-<body>
-<div class="floating-watermark" id="floatingWatermark">
-  <div class="fw-layer fw-dark"></div>
-  <div class="fw-layer fw-light active"></div>
-</div>
+<body class="rd">
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="../index.html" class="nav-brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="../images/butler-icon-white.png" alt="Brian Butler" style="height:34px;width:auto;"><span style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);">Brian Butler</span>
       <img src="../images/exp-white-clean.png" alt="eXp Realty" style="height:28px;width:auto;opacity:0.9;">
     </a>
-    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
     <ul class="nav-links">
       <li><a href="../search.html">Search Homes</a></li>
       <li><a href="../buyers.html">Buyers</a></li>
@@ -196,34 +191,42 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
       </li>
       <li><a href="../contact.html" class="nav-cta">Contact</a></li>
     </ul>
+    <div class="nav-phone">
+      <a class="call" href="tel:4808109255" aria-label="Call 480-810-9255"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>480-810-9255</span></a>
+      <a class="sms" href="sms:+14808109255" aria-label="Text 480-810-9255">Text</a>
+    </div>
+    <button type="button" class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <main>
 
 <section class="page-hero">
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#143A55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#0F2D45" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg>
   <h1>May 2026 Market Update</h1>
   <p>San Tan Valley &amp; Florence &bull; Real numbers from MLS data</p>
 </section>
 
-<section class="section section-alt">
-  <div class="container" style="max-width:800px;">
+<section class="section guide-wrap">
+  <div class="container guide">
 
     <!-- Breadcrumb -->
-    <div style="margin-bottom:32px;font-size:0.875rem;color:var(--gray-500);">
-      <a href="../market-updates.html" style="color:var(--accent);text-decoration:none;">&larr; All Market Updates</a>
-    </div>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../market-updates.html">&larr; All Market Updates</a>
+    </nav>
 
     <!-- Meta -->
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:32px;flex-wrap:wrap;">
-      <span style="background:var(--accent);color:var(--white);font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em;">May 2026</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">San Tan Valley &amp; Florence, Arizona</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">&bull; By Brian Butler, REALTOR&reg;</span>
+    <div class="meta">
+      <span class="chip">May 2026</span>
+      <span>San Tan Valley &amp; Florence, Arizona</span>
+      <span>&bull; By Brian Butler, REALTOR&reg;</span>
     </div>
 
     <article>
-      <h2 style="font-size:1.75rem;line-height:1.3;margin-bottom:8px;color:var(--primary);">445 Sold, Days on Market Drop 17%, Supply Tightens in the $250K&ndash;$500K Band</h2>
-      <p style="color:var(--gray-500);font-size:0.875rem;margin-bottom:32px;">Data period: May 2026 &bull; Compared to: April 2026</p>
+      <h2>445 Sold, Days on Market Drop 17%, Supply Tightens in the $250K&ndash;$500K Band</h2>
+      <p>Data period: May 2026 &bull; Compared to: April 2026</p>
 
       <!-- Headline stat-tiles + paired-bar chart (filled by ../js/charts.js from the table below) -->
       <div class="market-viz" data-market-viz></div>
@@ -264,35 +267,35 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
             <td><span class="change-up">-16.7%</span></td>
           </tr>
           <tr>
-            <td class="metric-name">Months of Supply <span style="font-weight:400;font-size:0.85rem;">($250K&ndash;$500K)</span></td>
+            <td class="metric-name">Months of Supply <span>($250K&ndash;$500K)</span></td>
             <td class="metric-value">2.67</td>
             <td><span class="change-up">Apr: 3.07</span></td>
           </tr>
           <tr>
-            <td class="metric-name">Sold-to-List Ratio <span style="font-weight:400;font-size:0.85rem;">($250K&ndash;$500K)</span></td>
+            <td class="metric-name">Sold-to-List Ratio <span>($250K&ndash;$500K)</span></td>
             <td class="metric-value">98.9%</td>
             <td><span class="change-neutral">Apr: 99.2%</span></td>
           </tr>
         </tbody>
       </table>
 
-      <h3 style="font-size:1.2rem;margin:36px 0 16px;color:var(--primary);">What the Numbers Say</h3>
+      <h3>What the Numbers Say</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">May closed strong locally &mdash; 445 sold listings, up 14% from April, with the core $250K&ndash;$500K price band tightening to 2.67 months of supply. Sellers in that range are receiving 98.9% of list price. Days on market dropped 17% from April to 87 days, though they remain slightly elevated compared to this time last year.</p>
+      <p>May closed strong locally &mdash; 445 sold listings, up 14% from April, with the core $250K&ndash;$500K price band tightening to 2.67 months of supply. Sellers in that range are receiving 98.9% of list price. Days on market dropped 17% from April to 87 days, though they remain slightly elevated compared to this time last year.</p>
 
       <!-- Brian's Take -->
-      <div style="background:var(--primary);color:var(--white);border-radius:12px;padding:32px 36px;margin:36px 0;">
-        <p style="font-size:0.75rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;opacity:0.7;margin-bottom:12px;">Brian's Take</p>
-        <p style="line-height:1.75;font-size:1rem;margin:0;">Active listings are up 5.8% from this time last year &mdash; and what that's actually doing is adding pressure on sellers, not relief for buyers. More homes on the market means more competition for every offer. What I'm seeing right now is sellers having to come out lower than they expected, or reduce after sitting. The math is simple: the more options a buyer has, the less urgency they feel. If you're listing this summer, that inventory number is the reason you need to be priced right from day one &mdash; not from where you hoped the market was.</p>
+      <div class="take">
+        <p>Brian's Take</p>
+        <p>Active listings are up 5.8% from this time last year &mdash; and what that's actually doing is adding pressure on sellers, not relief for buyers. More homes on the market means more competition for every offer. What I'm seeing right now is sellers having to come out lower than they expected, or reduce after sitting. The math is simple: the more options a buyer has, the less urgency they feel. If you're listing this summer, that inventory number is the reason you need to be priced right from day one &mdash; not from where you hoped the market was.</p>
       </div>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-top:32px;">This update covers the combined <a href="../neighborhoods/san-tan-valley.html">San Tan Valley</a> and <a href="../neighborhoods/florence.html">Florence</a> market.</p>
+      <p>This update covers the combined <a href="../neighborhoods/san-tan-valley.html">San Tan Valley</a> and <a href="../neighborhoods/florence.html">Florence</a> market.</p>
 
     </article>
 
     <!-- Back link -->
-    <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--gray-200);">
-      <a href="../market-updates.html" style="color:var(--accent);font-weight:600;font-size:0.9rem;text-decoration:none;">&larr; Back to Market Updates</a>
+    <div class="back">
+      <a href="../market-updates.html" class="text-link">&larr; Back to Market Updates</a>
     </div>
 
   </div>
@@ -338,7 +341,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 0;">
-    <img src="../images/hud-realtor-mls-white.png" alt="Equal Housing Opportunity | REALTOR | MLS" style="height:40px;width:auto;">
+    <img src="../images/compliance-badge-horizontal-white.svg" class="compliance-badge" alt="Equal Housing Opportunity | REALTOR" width="124" height="64">
   </div>
   <div class="footer-bottom">
     &copy; 2026 Brian Butler | REALTOR&reg; | eXp Realty | License # SA701819000. Information deemed reliable but not guaranteed.

@@ -26,6 +26,8 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css?v=202611151900">
+<link rel="stylesheet" href="../../redesign.css?v=202612112010">
+<script>if(/[?&]slots=1/.test(location.search))document.documentElement.classList.add('show-slots');</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FZ7XDDN5"></script>
@@ -111,20 +113,13 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 }
 </script>
 </head>
-<body>
-<div class="floating-watermark" id="floatingWatermark">
-  <div class="fw-layer fw-dark"></div>
-  <div class="fw-layer fw-light active"></div>
-</div>
+<body class="rd">
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="../../index.html" class="nav-brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="../../images/butler-icon-white.png" alt="Brian Butler" style="height:34px;width:auto;"><span style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);">Brian Butler</span>
       <img src="../../images/exp-white-clean.png" alt="eXp Realty" style="height:28px;width:auto;opacity:0.9;">
     </a>
-    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
     <ul class="nav-links">
       <li><a href="../../search.html">Search Homes</a></li>
       <li><a href="../../buyers.html">Buyers</a></li>
@@ -147,61 +142,69 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
       </li>
       <li><a href="../../contact.html" class="nav-cta">Contact</a></li>
     </ul>
+    <div class="nav-phone">
+      <a class="call" href="tel:4808109255" aria-label="Call 480-810-9255"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>480-810-9255</span></a>
+      <a class="sms" href="sms:+14808109255" aria-label="Text 480-810-9255">Text</a>
+    </div>
+    <button type="button" class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <main>
 
 <section class="page-hero">
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#143A55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#0F2D45" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg>
   <h1>San Tan Valley Council Sets Future Mayor and Council Pay, Adopts Impact Fee Study Framework</h1>
   <p>New salaries take effect after the November 2026 election; the town lays legal groundwork for development impact fees, most of which currently start at zero.</p>
 </section>
 
-<section class="section section-alt">
-  <div class="container" style="max-width:800px;">
+<section class="section guide-wrap">
+  <div class="container guide">
 
     <!-- Breadcrumb -->
-    <div style="margin-bottom:32px;font-size:0.875rem;color:var(--gray-500);">
-      <a href="../../community-news.html" style="color:var(--accent);text-decoration:none;">Community News</a>
-      <span style="margin:0 8px;">/</span>
-      <a href="../san-tan-valley.html" style="color:var(--accent);text-decoration:none;">San Tan Valley</a>
-      <span style="margin:0 8px;">/</span>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../community-news.html">Community News</a>
+      <span>/</span>
+      <a href="../san-tan-valley.html">San Tan Valley</a>
+      <span>/</span>
       <span>San Tan Valley Council Sets Future Mayor and Council Pay, Adopts Impact Fee Study Framework</span>
-    </div>
+    </nav>
 
     <!-- Meta -->
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
-      <span style="background:var(--accent);color:var(--white);font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em;">Town Government</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">July 28, 2026</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">&bull; By Brian Butler, REALTOR&reg;</span>
+    <div class="meta">
+      <span class="chip">Town Government</span>
+      <span>July 28, 2026</span>
+      <span>&bull; By Brian Butler, REALTOR&reg;</span>
     </div>
 
     <!-- Article -->
     <article>
-      <h2 style="font-size:1.75rem;line-height:1.3;margin-bottom:24px;color:var(--primary);">San Tan Valley Council Sets Future Mayor and Council Pay, Adopts Impact Fee Study Framework</h2>
+      <h2>San Tan Valley Council Sets Future Mayor and Council Pay, Adopts Impact Fee Study Framework</h2>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Council Pay</h3>
+      <h3>Council Pay</h3>
 
-      <p style="font-size:1.05rem;line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The <a href="../../neighborhoods/san-tan-valley.html">San Tan Valley</a> Town Council set annual pay for the town's future elected leaders at its July 15 meeting: $45,000 for the mayor, $35,000 for the vice mayor, and $30,000 for each councilmember. The pay does not apply to the current council &mdash; under Arizona's Constitution, sitting members cannot set their own salaries &mdash; so the amounts take effect only when the next council is seated after the November 2026 election. Council members have served without pay since the town incorporated. The vote took two tries: a motion to set vice mayor pay at $38,000 failed, and a second motion setting it at $35,000 passed with Vice Mayor Tyler Hudgins casting the only no vote.</p>
+      <p>The <a href="../../neighborhoods/san-tan-valley.html">San Tan Valley</a> Town Council set annual pay for the town's future elected leaders at its July 15 meeting: $45,000 for the mayor, $35,000 for the vice mayor, and $30,000 for each councilmember. The pay does not apply to the current council &mdash; under Arizona's Constitution, sitting members cannot set their own salaries &mdash; so the amounts take effect only when the next council is seated after the November 2026 election. Council members have served without pay since the town incorporated. The vote took two tries: a motion to set vice mayor pay at $38,000 failed, and a second motion setting it at $35,000 passed with Vice Mayor Tyler Hudgins casting the only no vote.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Development Impact Fee Framework</h3>
+      <h3>Development Impact Fee Framework</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The council also voted unanimously to adopt Resolution 2026-42, the land use assumptions and infrastructure improvements plan underlying the town's development impact fee study. Impact fees are one-time charges on new construction that help fund the roads and parks growth requires; they do not apply to existing homes and businesses. The study, presented by consulting firm TischlerBise, projects about 17,400 more residents and roughly 1,700 to 1,800 more jobs over the next 10 years, requiring about 18.5 new lane miles of roads and growth's share &mdash; about three acres &mdash; of a planned 20-acre park.</p>
+      <p>The council also voted unanimously to adopt Resolution 2026-42, the land use assumptions and infrastructure improvements plan underlying the town's development impact fee study. Impact fees are one-time charges on new construction that help fund the roads and parks growth requires; they do not apply to existing homes and businesses. The study, presented by consulting firm TischlerBise, projects about 17,400 more residents and roughly 1,700 to 1,800 more jobs over the next 10 years, requiring about 18.5 new lane miles of roads and growth's share &mdash; about three acres &mdash; of a planned 20-acre park.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Most Proposed Fees Currently Start at Zero</h3>
+      <h3>Most Proposed Fees Currently Start at Zero</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The town's construction sales tax rate is 5%, while most other business activity is taxed at 2.25%. State law requires that difference to be credited against impact fees, which wipes out the proposed fees for single-family homes, apartments and commercial buildings, leaving only a fee of about $2,500 on mobile homes. Town Manager Brent Billingsley said the study puts the legal framework in place: if a future council lowers the construction sales tax &mdash; something he said he has committed to revisiting in roughly 24 to 30 months &mdash; the impact fees would rise to offset the difference. The town cannot charge the new fees on projects Pinal County approved before July 1, which covers an estimated 6,000 to 7,000 residential lots.</p>
+      <p>The town's construction sales tax rate is 5%, while most other business activity is taxed at 2.25%. State law requires that difference to be credited against impact fees, which wipes out the proposed fees for single-family homes, apartments and commercial buildings, leaving only a fee of about $2,500 on mobile homes. Town Manager Brent Billingsley said the study puts the legal framework in place: if a future council lowers the construction sales tax &mdash; something he said he has committed to revisiting in roughly 24 to 30 months &mdash; the impact fees would rise to offset the difference. The town cannot charge the new fees on projects Pinal County approved before July 1, which covers an estimated 6,000 to 7,000 residential lots.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">What's Next</h3>
+      <h3>What's Next</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The full development fee report goes to a public hearing September 2, moved from August 19 due to a scheduling conflict. The fees would take effect December 21.</p>
+      <p>The full development fee report goes to a public hearing September 2, moved from August 19 due to a scheduling conflict. The fees would take effect December 21.</p>
 
-      <p style="line-height:1.6;color:var(--gray-500);font-size:0.85rem;font-style:italic;margin-top:32px;">Source: SanTanValley.com, &ldquo;San Tan Valley Town Council Sets Pay for Future Mayor and Council,&rdquo; July 16, 2026.</p>
+      <p>Source: SanTanValley.com, &ldquo;San Tan Valley Town Council Sets Pay for Future Mayor and Council,&rdquo; July 16, 2026.</p>
     </article>
 
     <!-- Back link -->
-    <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--gray-200);">
-      <a href="../san-tan-valley.html" style="color:var(--accent);font-weight:600;font-size:0.9rem;text-decoration:none;">&larr; Back to San Tan Valley News</a>
+    <div class="back">
+      <a href="../san-tan-valley.html" class="text-link">&larr; Back to San Tan Valley News</a>
     </div>
 
   </div>
@@ -247,7 +250,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 0;">
-    <img src="../../images/hud-realtor-mls-white.png" alt="Equal Housing Opportunity | REALTOR | MLS" style="height:40px;width:auto;">
+    <img src="../../images/compliance-badge-horizontal-white.svg" class="compliance-badge" alt="Equal Housing Opportunity | REALTOR" width="124" height="64">
   </div>
   <div class="footer-bottom">
     &copy; 2026 Brian Butler | REALTOR&reg; | eXp Realty | License # SA701819000. Information deemed reliable but not guaranteed.

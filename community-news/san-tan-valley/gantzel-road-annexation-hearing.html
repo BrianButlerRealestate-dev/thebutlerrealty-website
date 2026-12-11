@@ -26,6 +26,8 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css?v=202611151900">
+<link rel="stylesheet" href="../../redesign.css?v=202612112010">
+<script>if(/[?&]slots=1/.test(location.search))document.documentElement.classList.add('show-slots');</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FZ7XDDN5"></script>
@@ -111,20 +113,13 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 }
 </script>
 </head>
-<body>
-<div class="floating-watermark" id="floatingWatermark">
-  <div class="fw-layer fw-dark"></div>
-  <div class="fw-layer fw-light active"></div>
-</div>
+<body class="rd">
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="../../index.html" class="nav-brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="../../images/butler-icon-white.png" alt="Brian Butler" style="height:34px;width:auto;"><span style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);">Brian Butler</span>
       <img src="../../images/exp-white-clean.png" alt="eXp Realty" style="height:28px;width:auto;opacity:0.9;">
     </a>
-    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
     <ul class="nav-links">
       <li><a href="../../search.html">Search Homes</a></li>
       <li><a href="../../buyers.html">Buyers</a></li>
@@ -147,71 +142,79 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
       </li>
       <li><a href="../../contact.html" class="nav-cta">Contact</a></li>
     </ul>
+    <div class="nav-phone">
+      <a class="call" href="tel:4808109255" aria-label="Call 480-810-9255"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>480-810-9255</span></a>
+      <a class="sms" href="sms:+14808109255" aria-label="Text 480-810-9255">Text</a>
+    </div>
+    <button type="button" class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <main>
 
 <section class="page-hero">
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#143A55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#0F2D45" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg>
   <h1>Neighbors Push Back at San Tan Valley's First-Ever Annexation Hearing</h1>
   <p>Town takes no vote on Gantzel Road commercial parcel as neighbors raise private-road and deed-restriction concerns</p>
 </section>
 
-<section class="section section-alt">
-  <div class="container" style="max-width:800px;">
+<section class="section guide-wrap">
+  <div class="container guide">
 
     <!-- Breadcrumb -->
-    <div style="margin-bottom:32px;font-size:0.875rem;color:var(--gray-500);">
-      <a href="../../community-news.html" style="color:var(--accent);text-decoration:none;">Community News</a>
-      <span style="margin:0 8px;">/</span>
-      <a href="../san-tan-valley.html" style="color:var(--accent);text-decoration:none;">San Tan Valley</a>
-      <span style="margin:0 8px;">/</span>
+    <nav class="crumbs" aria-label="Breadcrumb">
+      <a href="../../community-news.html">Community News</a>
+      <span>/</span>
+      <a href="../san-tan-valley.html">San Tan Valley</a>
+      <span>/</span>
       <span>Neighbors Push Back at San Tan Valley's First-Ever Annexation Hearing</span>
-    </div>
+    </nav>
 
     <!-- Meta -->
-    <div style="display:flex;align-items:center;gap:12px;margin-bottom:24px;flex-wrap:wrap;">
-      <span style="background:var(--accent);color:var(--white);font-size:0.75rem;font-weight:700;padding:4px 10px;border-radius:20px;text-transform:uppercase;letter-spacing:0.05em;">San Tan Valley News</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">July 21, 2026</span>
-      <span style="color:var(--gray-500);font-size:0.875rem;">&bull; By Brian Butler, REALTOR&reg;</span>
+    <div class="meta">
+      <span class="chip">San Tan Valley News</span>
+      <span>July 21, 2026</span>
+      <span>&bull; By Brian Butler, REALTOR&reg;</span>
     </div>
 
     <!-- Article -->
     <article>
-      <h2 style="font-size:1.75rem;line-height:1.3;margin-bottom:24px;color:var(--primary);">Neighbors Push Back at San Tan Valley's First-Ever Annexation Hearing</h2>
+      <h2>Neighbors Push Back at San Tan Valley's First-Ever Annexation Hearing</h2>
 
-      <p style="font-size:1.05rem;line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Neighbors of a 3.3-acre parcel at the southwest corner of Gantzel Road and Lone Star Lane told the <a href="../../neighborhoods/san-tan-valley.html">San Tan Valley</a> Town Council on July 15 they oppose bringing the land into the town for commercial development &mdash; the first annexation hearing in the town's history.</p>
+      <p>Neighbors of a 3.3-acre parcel at the southwest corner of Gantzel Road and Lone Star Lane told the <a href="../../neighborhoods/san-tan-valley.html">San Tan Valley</a> Town Council on July 15 they oppose bringing the land into the town for commercial development &mdash; the first annexation hearing in the town's history.</p>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The council took no vote. The hearing, on annexation case ANX2026-01, was for public comment only; the council won't consider the annexation until the state-required process is complete, including gathering petition signatures, advertising in a newspaper, posting the site, and notifying other governments, including the Town of Queen Creek.</p>
+      <p>The council took no vote. The hearing, on annexation case ANX2026-01, was for public comment only; the council won't consider the annexation until the state-required process is complete, including gathering petition signatures, advertising in a newspaper, posting the site, and notifying other governments, including the Town of Queen Creek.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Background on the Parcel</h3>
+      <h3>Background on the Parcel</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Community Development Director Gilbert Olgin said the vacant parcel sits in unincorporated Pinal County directly against the town's boundary. A representative for the property owner, Alex Hayes, said the owner wants to rezone the land to commercial &mdash; a request the town is processing at the same time &mdash; for retail, restaurants, or possibly medical offices. Hayes said the site fronts the Gantzel Road commercial corridor across from the wastewater treatment plant, and that development there would broaden the town's tax base.</p>
+      <p>Community Development Director Gilbert Olgin said the vacant parcel sits in unincorporated Pinal County directly against the town's boundary. A representative for the property owner, Alex Hayes, said the owner wants to rezone the land to commercial &mdash; a request the town is processing at the same time &mdash; for retail, restaurants, or possibly medical offices. Hayes said the site fronts the Gantzel Road commercial corridor across from the wastewater treatment plant, and that development there would broaden the town's tax base.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Neighbors Cite a Private Road and Deed Restrictions</h3>
+      <h3>Neighbors Cite a Private Road and Deed Restrictions</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The owner of the property directly west of the site said Lone Star Lane is a narrow private road serving four homes under a private road agreement, and that the properties carry Sun Valley Farms deed restrictions (CC&amp;Rs). He said an early plan shown at a neighborhood meeting would have routed a parking lot across Lone Star Lane, that the meeting drew strong pushback, and that he never received notice of a second meeting. He said the same ownership group had previously failed in rezoning attempts through Pinal County, and that he has filed a public records request with the town.</p>
+      <p>The owner of the property directly west of the site said Lone Star Lane is a narrow private road serving four homes under a private road agreement, and that the properties carry Sun Valley Farms deed restrictions (CC&amp;Rs). He said an early plan shown at a neighborhood meeting would have routed a parking lot across Lone Star Lane, that the meeting drew strong pushback, and that he never received notice of a second meeting. He said the same ownership group had previously failed in rezoning attempts through Pinal County, and that he has filed a public records request with the town.</p>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Hayes said notice letters went to property owners within about 1,000 feet and that two neighborhood meetings were held at the Queen Creek Library. He said the plan changed after the first meeting to address parking concerns, and that the second meeting drew two attendees with no opposition.</p>
+      <p>Hayes said notice letters went to property owners within about 1,000 feet and that two neighborhood meetings were held at the Queen Creek Library. He said the plan changed after the first meeting to address parking concerns, and that the second meeting drew two attendees with no opposition.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">A Question About Queen Creek's Planning Area</h3>
+      <h3>A Question About Queen Creek's Planning Area</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Town staff said Queen Creek had removed the area from its municipal planning area &mdash; the land a town identifies for possible future annexation. Two residents disputed that, saying Queen Creek considered the change but dropped it after objections, leaving the parcel inside its planning area. Council members asked staff to check. Town Manager Brent Billingsley noted Queen Creek receives formal notice of the annexation and would send a letter if it objects.</p>
+      <p>Town staff said Queen Creek had removed the area from its municipal planning area &mdash; the land a town identifies for possible future annexation. Two residents disputed that, saying Queen Creek considered the change but dropped it after objections, leaving the parcel inside its planning area. Council members asked staff to check. Town Manager Brent Billingsley noted Queen Creek receives formal notice of the annexation and would send a letter if it objects.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">Other Comments</h3>
+      <h3>Other Comments</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">One nearby resident opposed the annexation, citing traffic that already backs up near the Dairy Queen on the new Pecan Creek road and the difficulty of crossing Gantzel Road from the Lone Star properties. A Johnson Ranch resident said she supports annexing commercial property but asked whether the town should wait until the deed-restriction questions are resolved. Another resident asked whether the landowner approached the town or the town sought the annexation &mdash; a question staff recorded for follow-up.</p>
+      <p>One nearby resident opposed the annexation, citing traffic that already backs up near the Dairy Queen on the new Pecan Creek road and the difficulty of crossing Gantzel Road from the Lone Star properties. A Johnson Ranch resident said she supports annexing commercial property but asked whether the town should wait until the deed-restriction questions are resolved. Another resident asked whether the landowner approached the town or the town sought the annexation &mdash; a question staff recorded for follow-up.</p>
 
-      <h3 style="font-size:1.25rem;margin:36px 0 16px;color:var(--primary);">What Happens Next</h3>
+      <h3>What Happens Next</h3>
 
-      <p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Staff said the deed restrictions are a civil matter between the property owners and the neighborhood, not something the town enforces. Even without annexation, the owner could seek commercial zoning through Pinal County, though staff said the county's comprehensive plan likely would not support this level of commercial use there. Annexing the land would put any project under town rules, which typically require screen walls and landscape buffers where commercial projects meet homes. If the petition phase succeeds, a rezoning case would come next, followed by a site plan. The council will take up the annexation at a later date once the statutory steps are complete.</p>
+      <p>Staff said the deed restrictions are a civil matter between the property owners and the neighborhood, not something the town enforces. Even without annexation, the owner could seek commercial zoning through Pinal County, though staff said the county's comprehensive plan likely would not support this level of commercial use there. Annexing the land would put any project under town rules, which typically require screen walls and landscape buffers where commercial projects meet homes. If the petition phase succeeds, a rezoning case would come next, followed by a site plan. The council will take up the annexation at a later date once the statutory steps are complete.</p>
 
-      <p style="line-height:1.6;color:var(--gray-500);font-size:0.85rem;font-style:italic;margin-top:32px;">Source: SanTanValley.com, &ldquo;Neighbors Push Back at Town's First Annexation Hearing on Gantzel Road,&rdquo; July 17, 2026.</p>
+      <p>Source: SanTanValley.com, &ldquo;Neighbors Push Back at Town's First Annexation Hearing on Gantzel Road,&rdquo; July 17, 2026.</p>
     </article>
 
     <!-- Back link -->
-    <div style="margin-top:48px;padding-top:32px;border-top:1px solid var(--gray-200);">
-      <a href="../san-tan-valley.html" style="color:var(--accent);font-weight:600;font-size:0.9rem;text-decoration:none;">&larr; Back to San Tan Valley News</a>
+    <div class="back">
+      <a href="../san-tan-valley.html" class="text-link">&larr; Back to San Tan Valley News</a>
     </div>
 
   </div>
@@ -257,7 +260,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 0;">
-    <img src="../../images/hud-realtor-mls-white.png" alt="Equal Housing Opportunity | REALTOR | MLS" style="height:40px;width:auto;">
+    <img src="../../images/compliance-badge-horizontal-white.svg" class="compliance-badge" alt="Equal Housing Opportunity | REALTOR" width="124" height="64">
   </div>
   <div class="footer-bottom">
     &copy; 2026 Brian Butler | REALTOR&reg; | eXp Realty | License # SA701819000. Information deemed reliable but not guaranteed.

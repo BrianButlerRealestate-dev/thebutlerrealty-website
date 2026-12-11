@@ -56,3 +56,12 @@ Every page shares the same `<nav>` and `<footer>` blocks (copy-pasted per file, 
 ## JSON-LD LocalBusiness/RealEstateAgent schema
 
 The same schema block (name, address, credentials, `openingHoursSpecification`, `aggregateRating`, `dateModified`, `author`) is duplicated across index.html, about.html, neighborhoods.html, buyers.html, contact.html, resources.html, reviews.html, sellers.html, neighborhoods/florence.html, and neighborhoods/san-tan-valley.html. Keep these in sync — if you update `aggregateRating`, `dateModified`, or opening hours in one, update all ten. Source `aggregateRating` and `openingHoursSpecification` from Google Business Profile, not guesses.
+
+## Visual system (redesign, 2026-12)
+
+Every page loads `styles.css` and then `redesign.css`, and has `class="rd"` on `<body>`. A new page
+(market update, news article, events page, guide) must do both, and should copy the header (with the
+`.nav-phone` call/text button) and footer from a current page of the same kind. Reading pages use
+`<div class="container guide">` around `<article>` with no inline styles on headings, paragraphs or
+tables. Use line icons, never emoji. Only photos Brian shot or licensed, in `images/photos/`,
+re-encoded so they carry no camera or location data.

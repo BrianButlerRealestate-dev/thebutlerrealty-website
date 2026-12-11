@@ -26,6 +26,8 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=202611151900">
+<link rel="stylesheet" href="redesign.css?v=202612112010">
+<script>if(/[?&]slots=1/.test(location.search))document.documentElement.classList.add('show-slots');</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FZ7XDDN5"></script>
@@ -151,20 +153,13 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 </script>
 
 </head>
-<body>
-<div class="floating-watermark" id="floatingWatermark">
-  <div class="fw-layer fw-dark"></div>
-  <div class="fw-layer fw-light active"></div>
-</div>
+<body class="rd">
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="images/butler-icon-white.png" alt="Brian Butler" style="height:34px;width:auto;"><span style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);">Brian Butler</span>
       <img src="images/exp-white-clean.png" alt="eXp Realty" style="height:28px;width:auto;opacity:0.9;">
     </a>
-    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
     <ul class="nav-links">
       <li><a href="search.html">Search Homes</a></li>
       <li><a href="buyers.html">Buyers</a></li>
@@ -187,17 +182,25 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
       </li>
       <li><a href="contact.html" class="nav-cta">Contact</a></li>
     </ul>
+    <div class="nav-phone">
+      <a class="call" href="tel:4808109255" aria-label="Call 480-810-9255"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>480-810-9255</span></a>
+      <a class="sms" href="sms:+14808109255" aria-label="Text 480-810-9255">Text</a>
+    </div>
+    <button type="button" class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <main>
 
 <section class="page-hero">
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#143A55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#0F2D45" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg>
   <h1>Free Resources</h1>
   <p>Helpful guides and tools &mdash; because knowledge is power</p>
 </section>
 
-<section class="section section-alt">
+<section class="section bg-white">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Downloads</div>
@@ -206,37 +209,37 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
     <div class="card-grid" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr));">
       <div class="download-card">
-        <h3>📖 First-Time Buyer Guide</h3>
+        <h3><span class="inline-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></span>First-Time Buyer Guide</h3>
         <p>Step-by-step walkthrough from pre-approval to keys in hand. Down payment options, closing costs, Arizona assistance programs, and more.</p>
         <button type="button" class="btn btn-accent" onclick="openDownloadModal('First-Time Buyer Guide','downloads/first_time_buyer_guide.pdf')">Download &rarr;</button>
       </div>
       <div class="download-card">
-        <h3>📊 San Tan Valley &amp; Florence Market Report</h3>
+        <h3><span class="inline-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></span>San Tan Valley &amp; Florence Market Report</h3>
         <p>The latest monthly numbers for San Tan Valley and Florence: sales, new and active listings, days on market, and months of supply, plus my take. Refreshed every month from ARMLS data.</p>
         <button type="button" class="btn btn-accent" onclick="openDownloadModal('San Tan Valley &amp; Florence Market Report','downloads/san_tan_valley_florence_market_report.pdf')">Download &rarr;</button>
       </div>
       <div class="download-card">
-        <h3>📋 Home Seller Checklist</h3>
+        <h3><span class="inline-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="m9 14 2 2 4-4"/></svg></span>Home Seller Checklist</h3>
         <p>Phase-by-phase guide to getting your home market-ready. Decluttering, repairs, staging, curb appeal &mdash; all tailored for Arizona.</p>
         <button type="button" class="btn btn-accent" onclick="openDownloadModal('Home Seller Checklist','downloads/home_seller_checklist.pdf')">Download &rarr;</button>
       </div>
       <div class="download-card">
-        <h3>🔧 Home Maintenance Calendar</h3>
+        <h3><span class="inline-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></span>Home Maintenance Calendar</h3>
         <p>Seasonal maintenance guide for Arizona homeowners. HVAC prep, monsoon protection, winter freeze prevention, and annual service recommendations.</p>
         <button type="button" class="btn btn-accent" onclick="openDownloadModal('Home Maintenance Calendar','downloads/home_maintenance_calendar.pdf')">Download &rarr;</button>
       </div>
       <div class="download-card">
-        <h3>🗺️ Neighborhood Spotlights</h3>
+        <h3><span class="inline-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></span>Neighborhood Spotlights</h3>
         <p>In-depth guide to 7 East Valley communities. Lifestyle, schools, commute, price ranges, and what makes each area unique.</p>
         <button type="button" class="btn btn-accent" onclick="openDownloadModal('Neighborhood Spotlights','downloads/neighborhood_spotlights.pdf')">Download &rarr;</button>
       </div>
       <div class="download-card">
-        <h3>🧮 Mortgage Payment Calculator</h3>
+        <h3><span class="inline-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg></span>Mortgage Payment Calculator</h3>
         <p>Adjust price, down payment, rate, taxes, insurance and HOA to see an estimated monthly payment. No sign-up needed.</p>
         <a href="buyers.html#calculator" class="btn btn-accent">Try the Calculator &rarr;</a>
       </div>
       <div class="download-card" style="background:var(--primary);border-color:var(--primary);">
-        <h3 style="color:var(--white);">🏠 What's Your Home Worth?</h3>
+        <h3 style="color:var(--white);"><span class="inline-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></span>What's Your Home Worth?</h3>
         <p style="color:rgba(255,255,255,0.8);">Get a free, personalized Comparative Market Analysis for your property. Based on real MLS data, not algorithms.</p>
         <a href="home-value.html" class="btn" style="background:var(--white);color:var(--primary);font-weight:700;">Get Free Report &rarr;</a>
       </div>
@@ -283,7 +286,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 0;">
-      <img src="images/hud-realtor-mls-white.png" alt="Equal Housing Opportunity | REALTOR | MLS" style="height:40px;width:auto;">
+      <img src="images/compliance-badge-horizontal-white.svg" class="compliance-badge" alt="Equal Housing Opportunity | REALTOR" width="124" height="64">
     </div>
     <div class="footer-bottom">
     &copy; 2026 Brian Butler | REALTOR&reg; | eXp Realty | License # SA701819000. Information deemed reliable but not guaranteed.

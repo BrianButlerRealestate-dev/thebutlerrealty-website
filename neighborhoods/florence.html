@@ -26,6 +26,8 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css?v=202611151900">
+<link rel="stylesheet" href="../redesign.css?v=202612112010">
+<script>if(/[?&]slots=1/.test(location.search))document.documentElement.classList.add('show-slots');</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FZ7XDDN5"></script>
@@ -220,20 +222,13 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 </script>
 
 </head>
-<body>
-<div class="floating-watermark" id="floatingWatermark">
-  <div class="fw-layer fw-dark"></div>
-  <div class="fw-layer fw-light active"></div>
-</div>
+<body class="rd">
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="../index.html" class="nav-brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="../images/butler-icon-white.png" alt="Brian Butler" style="height:34px;width:auto;"><span style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);">Brian Butler</span>
       <img src="../images/exp-white-clean.png" alt="eXp Realty" style="height:28px;width:auto;opacity:0.9;">
     </a>
-    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
-      <span></span><span></span><span></span>
-    </div>
     <ul class="nav-links">
       <li><a href="../search.html">Search Homes</a></li>
       <li><a href="../buyers.html">Buyers</a></li>
@@ -256,27 +251,35 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
       </li>
       <li><a href="../contact.html" class="nav-cta">Contact</a></li>
     </ul>
+    <div class="nav-phone">
+      <a class="call" href="tel:4808109255" aria-label="Call 480-810-9255"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>480-810-9255</span></a>
+      <a class="sms" href="sms:+14808109255" aria-label="Text 480-810-9255">Text</a>
+    </div>
+    <button type="button" class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </nav>
 
 <main>
 
 <section class="page-hero">
+  <svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#143A55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#0F2D45" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg>
   <h1>Florence, Arizona Neighborhoods</h1>
   <p>Three markets sharing one name &bull; Merrill Ranch, historic Florence, and new construction</p>
 </section>
 
-<section class="section section-alt">
-  <div class="container" style="max-width:860px;">
-    <div style="margin-bottom:28px;font-size:0.875rem;color:var(--gray-500);"><a href="../neighborhoods.html" style="color:var(--accent);text-decoration:none;">Neighborhoods</a><span style="margin:0 8px;">/</span><span>Florence</span></div>
+<section class="section guide-wrap">
+  <div class="container guide">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="../neighborhoods.html">Neighborhoods</a><span>/</span><span>Florence</span></nav>
     <article>
-<h2 style="font-size:1.4rem;margin:0 0 16px;color:var(--primary);">Start here</h2><p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Florence is the Pinal County seat, southeast of San Tan Valley on State Route 79, and it is really three different real estate markets sharing a name.</p><p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The first is historic Florence: the original town along Main Street, with adobe and territorial-era buildings, the 1891 Pinal County Courthouse, McFarland State Historic Park, and homes that range from historic properties to small established subdivisions and manufactured housing.</p><p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The second is Anthem at Merrill Ranch on the north side of town along Hunt Highway: a large master plan split between an all-ages section (Parkside) and a 55-plus section (Sun City Anthem), built around the Poston Butte Golf Club, a large community park, and Florence Hospital at its northeast edge.</p><p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">The third is the growth corridor between them and west toward San Tan Valley, where builders are actively selling new homes now — Magma Ranch, Magic Ranch, and a string of newer subdivisions along Arizona Farms Road and Hunt Highway. This is where a Florence buyer today is most likely to end up comparing a new build against a resale at Merrill Ranch.</p><p style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;">Sellers in Florence need to hear the same thing clearly: new construction is your competition. Builder incentives, rate buydowns, and quick-move-in inventory set the terms a resale has to answer. We price with that sheet in front of us.</p><div class="neighborhood-map" style="margin:8px 0 32px;border-radius:12px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,0.06);"><iframe title="Map of Florence, Arizona" src="https://maps.google.com/maps?q=Florence%2C+AZ&amp;z=14&amp;output=embed" width="100%" height="340" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><h2 style="font-size:1.4rem;margin:44px 0 16px;color:var(--primary);">Quick facts: Florence as a whole</h2><div style="overflow-x:auto;margin-bottom:24px;"><table style="width:100%;border-collapse:collapse;background:var(--white);border-radius:12px;box-shadow:0 2px 12px rgba(0,0,0,0.06);font-size:0.95rem;"><tr><th scope="row" style="text-align:left;vertical-align:top;padding:12px 16px;width:32%;color:var(--primary);font-weight:600;border-bottom:1px solid var(--gray-200);">Location</th><td style="padding:12px 16px;color:var(--gray-700);line-height:1.6;border-bottom:1px solid var(--gray-200);">About 60 miles southeast of Phoenix, on SR-79. Roughly 25 miles to Phoenix-Mesa Gateway Airport from the north side of town.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:12px 16px;width:32%;color:var(--primary);font-weight:600;border-bottom:1px solid var(--gray-200);">County role</th><td style="padding:12px 16px;color:var(--gray-700);line-height:1.6;border-bottom:1px solid var(--gray-200);">Pinal County seat. County government, the courthouse, and correctional facilities are major local employers. That employment base is a real part of the housing demand here and it does not move with Phoenix market cycles the way some of the valley's demand does.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:12px 16px;width:32%;color:var(--primary);font-weight:600;border-bottom:1px solid var(--gray-200);">Main corridors</th><td style="padding:12px 16px;color:var(--gray-700);line-height:1.6;border-bottom:1px solid var(--gray-200);">SR-79 (Pinal Parkway / Florence Boulevard) north-south, Hunt Highway from San Tan Valley into the Merrill Ranch area, Arizona Farms Road east-west.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:12px 16px;width:32%;color:var(--primary);font-weight:600;border-bottom:1px solid var(--gray-200);">Schools</th><td style="padding:12px 16px;color:var(--gray-700);line-height:1.6;border-bottom:1px solid var(--gray-200);">Florence Unified School District — Florence High School, Florence Middle School, and Anthem, Florence, and Magma Ranch elementary schools, plus Poston Butte and San Tan Foothills high schools serving the northern Florence / southern San Tan Valley area. Verify by address.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:12px 16px;width:32%;color:var(--primary);font-weight:600;border-bottom:1px solid var(--gray-200);">Medical</th><td style="padding:12px 16px;color:var(--gray-700);line-height:1.6;border-bottom:1px solid var(--gray-200);">Florence Hospital near Merrill Ranch, Sun Life Family Health Center, plus Banner Ironwood in San Tan Valley to the north.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:12px 16px;width:32%;color:var(--primary);font-weight:600;border-bottom:1px solid var(--gray-200);">Signature events</th><td style="padding:12px 16px;color:var(--gray-700);line-height:1.6;border-bottom:1px solid var(--gray-200);">Country Thunder Arizona each April at Canyon Moon Ranch, the Florence Junior Parada rodeo and parade in late November, the Historic Home Tour in February, plus the town's Fright Fest, Hometown Holiday parade, and 4th of July Freedom Fest.</td></tr><tr><th scope="row" style="text-align:left;vertical-align:top;padding:12px 16px;width:32%;color:var(--primary);font-weight:600;border-bottom:1px solid var(--gray-200);">Land</th><td style="padding:12px 16px;color:var(--gray-700);line-height:1.6;border-bottom:1px solid var(--gray-200);">Florence has a real land and ranchette market beyond the subdivisions, including irrigated and desert parcels. Land here needs water, access, flood plain, and zoning diligence that a subdivision lot does not.</td></tr></table></div><h2 style="font-size:1.4rem;margin:44px 0 16px;color:var(--primary);">The Florence-specific questions to ask on any purchase</h2><ul style="line-height:1.75;color:var(--gray-700);margin-bottom:20px;padding-left:24px;"><li style="margin-bottom:10px;"><strong>CFD or special assessment.</strong> Anthem at Merrill Ranch carries a community facilities district assessment on the tax bill that pays for community infrastructure. It is a meaningful annual number, it is separate from the HOA, and buyers miss it. Get the full tax record, including the CFD line, before you compare a Merrill Ranch home to a home outside the CFD.</li><li style="margin-bottom:10px;"><strong>Builder incentives versus resale.</strong> If you are buying new, the incentive sheet changes monthly and the lot premium, release timing, and rate buydown structure matter more than the base price. If you are selling resale, that same sheet is what your buyer is comparing you against.</li><li style="margin-bottom:10px;"><strong>SR-79 and Hunt Highway.</strong> Traffic into Florence is a two-lane-highway reality in places. Country Thunder weekend and rodeo weekend are not normal traffic. Drive your commute, and if a big event week matters to you, know the calendar.</li><li style="margin-bottom:10px;"><strong>Water and utilities by address.</strong> Town of Florence water serves much of Florence. Newer and outlying areas can differ. Confirm provider, and for land, confirm legal and physical water access in writing.</li><li style="margin-bottom:10px;"><strong>Flood plain.</strong> The Gila River and its washes shape the land market south and west of town. Flood maps and elevation certificates matter here in a way they do not in most subdivisions.</li></ul>
+<h2>Start here</h2><p>Florence is the Pinal County seat, southeast of San Tan Valley on State Route 79, and it is really three different real estate markets sharing a name.</p><p>The first is historic Florence: the original town along Main Street, with adobe and territorial-era buildings, the 1891 Pinal County Courthouse, McFarland State Historic Park, and homes that range from historic properties to small established subdivisions and manufactured housing.</p><p>The second is Anthem at Merrill Ranch on the north side of town along Hunt Highway: a large master plan split between an all-ages section (Parkside) and a 55-plus section (Sun City Anthem), built around the Poston Butte Golf Club, a large community park, and Florence Hospital at its northeast edge.</p><p>The third is the growth corridor between them and west toward San Tan Valley, where builders are actively selling new homes now — Magma Ranch, Magic Ranch, and a string of newer subdivisions along Arizona Farms Road and Hunt Highway. This is where a Florence buyer today is most likely to end up comparing a new build against a resale at Merrill Ranch.</p><p>Sellers in Florence need to hear the same thing clearly: new construction is your competition. Builder incentives, rate buydowns, and quick-move-in inventory set the terms a resale has to answer. We price with that sheet in front of us.</p><div class="neighborhood-map"><iframe title="Map of Florence, Arizona" src="https://maps.google.com/maps?q=Florence%2C+AZ&amp;z=14&amp;output=embed" width="100%" height="340" style="border:0;display:block;" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div><h2>Quick facts: Florence as a whole</h2><div class="facts"><table><tr><th scope="row">Location</th><td>About 60 miles southeast of Phoenix, on SR-79. Roughly 25 miles to Phoenix-Mesa Gateway Airport from the north side of town.</td></tr><tr><th scope="row">County role</th><td>Pinal County seat. County government, the courthouse, and correctional facilities are major local employers. That employment base is a real part of the housing demand here and it does not move with Phoenix market cycles the way some of the valley's demand does.</td></tr><tr><th scope="row">Main corridors</th><td>SR-79 (Pinal Parkway / Florence Boulevard) north-south, Hunt Highway from San Tan Valley into the Merrill Ranch area, Arizona Farms Road east-west.</td></tr><tr><th scope="row">Schools</th><td>Florence Unified School District — Florence High School, Florence Middle School, and Anthem, Florence, and Magma Ranch elementary schools, plus Poston Butte and San Tan Foothills high schools serving the northern Florence / southern San Tan Valley area. Verify by address.</td></tr><tr><th scope="row">Medical</th><td>Florence Hospital near Merrill Ranch, Sun Life Family Health Center, plus Banner Ironwood in San Tan Valley to the north.</td></tr><tr><th scope="row">Signature events</th><td>Country Thunder Arizona each April at Canyon Moon Ranch, the Florence Junior Parada rodeo and parade in late November, the Historic Home Tour in February, plus the town's Fright Fest, Hometown Holiday parade, and 4th of July Freedom Fest.</td></tr><tr><th scope="row">Land</th><td>Florence has a real land and ranchette market beyond the subdivisions, including irrigated and desert parcels. Land here needs water, access, flood plain, and zoning diligence that a subdivision lot does not.</td></tr></table></div><h2>The Florence-specific questions to ask on any purchase</h2><ul><li><strong>CFD or special assessment.</strong> Anthem at Merrill Ranch carries a community facilities district assessment on the tax bill that pays for community infrastructure. It is a meaningful annual number, it is separate from the HOA, and buyers miss it. Get the full tax record, including the CFD line, before you compare a Merrill Ranch home to a home outside the CFD.</li><li><strong>Builder incentives versus resale.</strong> If you are buying new, the incentive sheet changes monthly and the lot premium, release timing, and rate buydown structure matter more than the base price. If you are selling resale, that same sheet is what your buyer is comparing you against.</li><li><strong>SR-79 and Hunt Highway.</strong> Traffic into Florence is a two-lane-highway reality in places. Country Thunder weekend and rodeo weekend are not normal traffic. Drive your commute, and if a big event week matters to you, know the calendar.</li><li><strong>Water and utilities by address.</strong> Town of Florence water serves much of Florence. Newer and outlying areas can differ. Confirm provider, and for land, confirm legal and physical water access in writing.</li><li><strong>Flood plain.</strong> The Gila River and its washes shape the land market south and west of town. Flood maps and elevation certificates matter here in a way they do not in most subdivisions.</li></ul>
     </article>
     <p style="line-height:1.6;color:var(--gray-500);font-size:0.9rem;margin-top:24px;">For current sales data, see the latest <a href="../market-updates.html" style="color:var(--accent);">San Tan Valley &amp; Florence market update</a>. For town government and development news, follow <a href="../community-news/florence.html" style="color:var(--accent);">Florence community news</a>.</p>
   </div>
 </section>
 
-<section class="section" id="neighborhood-guides">
+<section class="section bg-tint" id="neighborhood-guides">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Neighborhood Guides</div>
@@ -287,7 +290,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section bg-white">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Common Questions</div>
@@ -314,7 +317,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section bg-sand">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Also Serving</div>
@@ -387,7 +390,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 0;">
-    <img src="../images/hud-realtor-mls-white.png" alt="Equal Housing Opportunity | REALTOR | MLS" style="height:40px;width:auto;">
+    <img src="../images/compliance-badge-horizontal-white.svg" class="compliance-badge" alt="Equal Housing Opportunity | REALTOR" width="124" height="64">
   </div>
   <div class="footer-bottom">
     &copy; 2026 Brian Butler | REALTOR&reg; | eXp Realty | License # SA701819000. Information deemed reliable but not guaranteed.

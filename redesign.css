@@ -133,9 +133,9 @@
 .rd .reviews-carousel-track{display:grid;min-height:0;}
 .rd .reviews-carousel-slide{grid-area:1/1;display:flex;flex-direction:column;justify-content:center;visibility:hidden;padding:0;}
 .rd .reviews-carousel-slide.active{visibility:visible;}
-.rd .review-stars{color:#FFD873;font-size:1.4rem;letter-spacing:.1em;}
-.rd .review-text{font-size:var(--fs-quote);line-height:1.5;color:#fff;}
-.rd .review-author{color:#FBEEDB;font-size:var(--fs-small);}
+.rd .reviews .review-stars{color:#FFD873;font-size:1.4rem;letter-spacing:.1em;}
+.rd .reviews .review-text{font-size:var(--fs-quote);line-height:1.5;color:#fff;}
+.rd .reviews .review-author{color:#FBEEDB;font-size:var(--fs-small);}
 .rd .reviews-controls{display:flex;align-items:center;justify-content:center;gap:var(--s-2);margin-top:var(--s-5);}
 .rd .reviews-arrow{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.7);background:transparent;color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;}
 .rd .reviews-arrow:hover{background:#fff;color:var(--clay-700);}
@@ -304,3 +304,47 @@
 @media(max-width:768px){.rd .intro .about-content{text-align:left;}}
 .rd .nb-card .slot{aspect-ratio:16/9;}
 .rd .nb-card .nb-johnson-ranch{aspect-ratio:4/3;}
+
+/* ==================== Site-wide ==================== */
+/* Photo spots with no photo yet stay out of sight (add ?slots=1 to a page address to see them) */
+.rd .photo-band:not(:has(img)),.rd .inline-band:not(:has(img)){display:none;}
+.show-slots .rd .photo-band,.show-slots .rd .inline-band{display:block;}
+.rd .nb-head{background:var(--navy-700);padding:var(--s-5);min-height:96px;display:flex;align-items:flex-end;}
+.rd .nb-head.teal{background:var(--teal-700);}
+.rd .nb-head.clay{background:var(--clay-700);}
+.rd .nb-head h3{font-family:var(--font-display);color:#fff;font-size:var(--fs-h3);line-height:1.3;margin:0;}
+.rd .nb-card .nb-head+.nb-body{padding-top:var(--s-4);}
+.rd .bg-white{background:#fff;}
+.rd .bg-sand{background:var(--sand-200);}
+.rd .bg-sand .section-label{color:#8C4125;}
+.rd .bg-tint{background:var(--tint-100);}
+.rd .section h2{font-family:var(--font-display);}
+.rd .inline-icon{display:inline-flex;vertical-align:-.28em;margin-right:var(--s-2);}
+.rd .inline-icon .icon{width:1.25em;height:1.25em;}
+.rd .download-card{border:0;border-radius:var(--r-lg);box-shadow:var(--sh-card);}
+.rd .cta-banner{background:linear-gradient(180deg,#0E4B54 0%,#12606A 60%,#6E5560 100%);padding:var(--section-pad) 0;}
+.rd .cta-banner h2{font-size:var(--fs-h2);}
+.rd .cta-banner p{color:#fff;max-width:600px;margin-left:auto;margin-right:auto;}
+.rd .cta-banner .btn{color:var(--navy-900);}
+.rd .cta-banner a:not(.btn){color:#fff;text-decoration:underline;}
+.rd .guide .meta{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;margin-bottom:var(--s-5);font-size:var(--fs-small);color:var(--text-muted);}
+.rd .guide .chip{background:var(--blue-700);color:#fff;font-size:var(--fs-eyebrow);font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:var(--r-pill);}
+.rd .guide article>h2:first-child{margin-top:0;}
+.rd .guide article>h3{font-family:var(--font-display);font-size:1.35rem;line-height:1.3;color:var(--navy-700);margin:var(--s-7) 0 var(--s-4);}
+.rd .guide article>ol{padding-left:var(--s-5);margin-bottom:var(--s-5);line-height:1.75;}
+.rd .guide .take{background:var(--navy-700);color:#fff;border-radius:var(--r-lg);padding:var(--s-6);margin:var(--s-7) 0;line-height:1.75;}
+.rd .guide .take p{margin-bottom:var(--s-4);}
+.rd .guide .take p:last-child{margin-bottom:0;}
+.rd .guide .take p:first-child{font-size:var(--fs-eyebrow);font-weight:700;letter-spacing:.14em;text-transform:uppercase;}
+.rd .guide .take a{color:#fff;}
+.rd .guide div.callout{background:var(--sand-200);border-left:5px solid var(--clay-700);border-radius:var(--r-md);padding:var(--s-4) var(--s-5);margin:var(--s-5) 0;line-height:1.7;}
+.rd .guide .market-table{width:100%;}
+.rd .le-eyebrow{letter-spacing:.14em;}
+
+/* Older pages: the light accent blue and pale gray were too faint for small text */
+.rd{--accent:#1F6796;--gray-500:#5F6B78;}
+.rd .change-up{color:#1B6B3A;}
+.rd .change-neutral{color:var(--text-muted);}
+.rd .nav,.rd .mobile-cta-bar{--accent:#2E86C1;}
+.rd .review-card .review-stars{color:#9A6B00;}
+.rd .footer-legal{color:rgba(255,255,255,.8);}
