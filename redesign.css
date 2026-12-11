@@ -207,3 +207,7 @@
 .rd .photo-band img{object-position:50% 55%;}
 .rd .hero>.slot:has(img)::after{background:linear-gradient(180deg,rgba(12,36,55,.5) 0%,rgba(12,36,55,.45) 55%,rgba(12,36,55,.2) 75%,rgba(12,36,55,.1) 100%);}
 @media(max-width:768px){.rd .reviews-layout>.slot:has(img){aspect-ratio:4/5;width:100%;max-width:320px;margin:0 auto;}}
+/* Extra shading sits behind the words only, so the horizon and road stay bright */
+.rd .hero>.slot:has(img)::after{background:radial-gradient(ellipse 48% 56% at 50% 40%,rgba(12,36,55,.68) 0%,rgba(12,36,55,.55) 55%,rgba(12,36,55,0) 100%),linear-gradient(180deg,rgba(12,36,55,.45) 0%,rgba(12,36,55,.4) 55%,rgba(12,36,55,.15) 75%,rgba(12,36,55,.08) 100%);}
+@media(max-width:768px){.rd .hero>.slot:has(img)::after{background:linear-gradient(180deg,rgba(12,36,55,.68) 0%,rgba(12,36,55,.68) 62%,rgba(12,36,55,.25) 80%,rgba(12,36,55,.1) 100%);}}
+.rd .hero-rotator{color:#fff;}
