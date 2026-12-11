@@ -1,6 +1,6 @@
 /* Brian Butler — site-wide enhancements
    1. Scroll-reveal animations on cards/sections
-   2. Exit-intent / scroll-depth lead popup (free market report)
+   2. Exit-intent corner card (free market report)
    3. Gated resource-download modal
    4. Floating watermark (crossfades white/navy depending on section)
    Loaded on every page via <script src="/js/site-enhancements.js" defer></script>
@@ -188,7 +188,9 @@
     });
   }, true);
 
-  /* ==================== EXIT-INTENT / SCROLL-DEPTH LEAD POPUP ==================== */
+  /* ==================== EXIT-INTENT CORNER CARD ====================
+     A small card in the bottom corner. It never covers the page or locks scrolling, only
+     appears when the mouse heads off the page, and only once per visitor. */
   var POPUP_SESSION_KEY = 'tbrLeadPopupShown';
 
   function shouldSkipPopup() {
@@ -201,25 +203,26 @@
     var path = location.pathname.toLowerCase();
     if (path.indexOf('contact') !== -1 || path.indexOf('home-value') !== -1) return true;
     try {
-      return !!sessionStorage.getItem(POPUP_SESSION_KEY);
+      return !!localStorage.getItem(POPUP_SESSION_KEY);
     } catch (e) {
-      return false; // sessionStorage unavailable (privacy mode) — allow popup once
+      return false; // storage unavailable (privacy mode) — allow popup once
     }
   }
 
   function markPopupShown() {
-    try { sessionStorage.setItem(POPUP_SESSION_KEY, '1'); } catch (e) { /* ignore */ }
+    try { localStorage.setItem(POPUP_SESSION_KEY, '1'); } catch (e) { /* ignore */ }
   }
 
   var POPUP_HTML =
-    '<div class="modal-overlay lead-popup" id="leadPopupOverlay">' +
+    '<div class="lead-corner" id="leadPopupOverlay" role="dialog" aria-label="Free market report">' +
     '  <div class="modal-box">' +
     '    <button type="button" class="modal-close" id="leadPopupClose" aria-label="Close">&times;</button>' +
     '    <div id="leadPopupForm">' +
     '      <div class="section-label">Before You Go</div>' +
     '      <h3>See What San Tan Valley &amp; Florence Homes Are Really Selling For</h3>' +
     '      <p>Get the free market report: sales, new and active listings, days on market, and months of supply, refreshed every month.</p>' +
-    '      <form name="lead-popup" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="leadPopupFormEl">' +
+    '      <button type="button" class="btn btn-accent submit-btn" id="leadPopupExpand">Send Me the Report &rarr;</button>' +
+    '      <form name="lead-popup" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="leadPopupFormEl" class="hidden">' +
     '        <input type="hidden" name="form-name" value="lead-popup">' +
     '        <input type="hidden" name="page" value="">' +
     '        <input type="hidden" name="utm_source" value="">' +
@@ -233,7 +236,6 @@
     '      </form>' +
     '    </div>' +
     '    <div id="leadPopupSuccess" class="modal-success hidden">' +
-    '      <div class="modal-icon">🎉</div>' +
     '      <h3>You\'re In!</h3>' +
     '      <p>Your download should start automatically. Questions in the meantime? <a href="/contact">Reach out anytime</a>.</p>' +
     '      <a href="/downloads/san_tan_valley_florence_market_report.pdf" id="leadPopupDownloadLink" class="btn btn-accent" target="_blank" rel="noopener">Download Now &rarr;</a>' +
@@ -259,56 +261,49 @@
     });
   }
 
+  /* Styles travel with the script: styles.css is cached for a year under its version query. */
+  var CORNER_CSS =
+    '.lead-corner{position:fixed;right:20px;bottom:20px;z-index:1500;width:min(340px,calc(100vw - 32px));opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s;}' +
+    '.lead-corner.active{opacity:1;visibility:visible;transform:none;}' +
+    '.lead-corner .modal-box{transform:none;padding:20px;max-height:calc(100vh - 100px);border:1px solid #D5E0E9;box-shadow:0 12px 32px rgba(20,58,85,.22);}' +
+    '.lead-corner h3{font-size:1.05rem;padding-right:28px;}' +
+    '.lead-corner p{font-size:.85rem;margin-bottom:12px;}' +
+    '.lead-corner .form-group{margin-bottom:10px;}' +
+    '.lead-corner .form-group input,.lead-corner .form-group select{padding:9px 12px;}' +
+    '.lead-corner .submit-btn{background:#1F6796;color:#fff;padding:12px 18px;}';
+
   function showPopup() {
-    if (shouldSkipPopup()) return;
+    if (shouldSkipPopup() || activeOverlay) return;
     markPopupShown();
+    var style = document.createElement('style');
+    style.textContent = CORNER_CSS;
+    document.head.appendChild(style);
     injectPopup();
     var overlay = document.getElementById('leadPopupOverlay');
-    if (overlay) openModal(overlay);
+    if (!overlay) return;
+    var expand = document.getElementById('leadPopupExpand');
+    expand.addEventListener('click', function () {
+      expand.classList.add('hidden');
+      document.getElementById('leadPopupFormEl').classList.remove('hidden');
+    });
+    overlay.getBoundingClientRect();
+    overlay.classList.add('active');
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') overlay.classList.remove('active');
+    });
   }
 
   function initPopup() {
     if (shouldSkipPopup()) return;
-    var fired = false;
-    function fireOnce() {
-      if (fired) return;
-      fired = true;
-      showPopup();
-    }
-
-    // Desktop: exit intent (mouse leaves toward the browser chrome). Not
-    // armed until someone's actually been on the page a bit -- otherwise a
-    // visitor whose cursor is still resting near the address bar right after
-    // the page loads (e.g. they just typed the URL and hit enter) trips this
-    // instantly, which reads as the popup firing "immediately" even though
-    // nothing about their behavior actually signaled they were leaving.
-    var exitIntentArmed = false;
-    setTimeout(function () { exitIntentArmed = true; }, 20000);
+    /* Armed after 20 seconds so a cursor resting near the address bar on arrival does not count. */
+    var armed = false, fired = false;
+    setTimeout(function () { armed = true; }, 20000);
     document.addEventListener('mouseout', function (e) {
-      if (exitIntentArmed && !e.relatedTarget && e.clientY < 8) fireOnce();
+      if (armed && !fired && !e.relatedTarget && e.clientY < 8) {
+        fired = true;
+        showPopup();
+      }
     });
-
-    // All devices: scroll depth past ~75%, rAF-gated so the layout read in
-    // here runs at most once per frame instead of on every raw scroll tick.
-    var scrollTicking = false;
-    window.addEventListener(
-      'scroll',
-      function () {
-        if (scrollTicking || fired) return;
-        scrollTicking = true;
-        requestAnimationFrame(function () {
-          scrollTicking = false;
-          var docHeight = document.body.scrollHeight - window.innerHeight;
-          if (docHeight <= 0) return;
-          var pct = (window.scrollY / docHeight) * 100;
-          if (pct > 75) fireOnce();
-        });
-      },
-      { passive: true }
-    );
-
-    // Fallback: time on page
-    setTimeout(fireOnce, 120000);
   }
 
   /* ==================== GATED RESOURCE DOWNLOADS ====================
@@ -337,7 +332,6 @@
     '      </form>' +
     '    </div>' +
     '    <div id="resourceModalSuccess" class="modal-success hidden">' +
-    '      <div class="modal-icon">🎉</div>' +
     '      <h3>You\'re In!</h3>' +
     '      <p>Your download should start automatically. If it doesn\'t, click below.</p>' +
     '      <a href="#" id="resourceModalLink" class="btn btn-accent" target="_blank" rel="noopener">Download Now &rarr;</a>' +

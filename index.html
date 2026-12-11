@@ -26,6 +26,8 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css?v=202611151900">
+<link rel="stylesheet" href="redesign.css?v=202612110900">
+<script>if(/[?&]slots=1/.test(location.search))document.documentElement.classList.add('show-slots');</script>
 
 <!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-Z2FZ7XDDN5"></script>
@@ -193,20 +195,16 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
 </script>
 
 </head>
-<body>
-<div class="floating-watermark" id="floatingWatermark">
-  <div class="fw-layer fw-dark"></div>
-  <div class="fw-layer fw-light active"></div>
-</div>
+<body class="rd">
 <nav class="nav" id="nav">
   <div class="nav-inner">
     <a href="index.html" class="nav-brand" style="display:flex;align-items:center;gap:12px;text-decoration:none;">
       <img src="images/butler-icon-white.png" alt="Brian Butler" style="height:34px;width:auto;"><span style="font-family:var(--font-display);font-size:1.05rem;font-weight:700;color:var(--white);">Brian Butler</span>
       <img src="images/exp-white-clean.png" alt="eXp Realty" style="height:28px;width:auto;opacity:0.9;">
     </a>
-    <div class="hamburger" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <button type="button" class="hamburger" aria-label="Menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
       <span></span><span></span><span></span>
-    </div>
+    </button>
     <ul class="nav-links">
       <li><a href="search.html">Search Homes</a></li>
       <li><a href="buyers.html">Buyers</a></li>
@@ -229,15 +227,20 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
       </li>
       <li><a href="contact.html" class="nav-cta">Contact</a></li>
     </ul>
+    <div class="nav-phone">
+      <a class="call" href="tel:4808109255" aria-label="Call 480-810-9255"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg><span>480-810-9255</span></a>
+      <a class="sms" href="sms:+14808109255" aria-label="Text 480-810-9255">Text</a>
+    </div>
   </div>
 </nav>
 
 <main>
 
 <section class="hero">
+  <div class="slot" data-slot="P1"><svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#2B3F57" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#143A55" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg><span class="slot-note">P1: San Tan Mountains + homes, golden hour. 2880x1600, plus 1200x1600 vertical.</span></div>
   <div class="hero-inner">
     <div class="hero-content">
-      <div class="hero-rotator" id="heroRotator">Zero Pressure.</div>
+      <div class="hero-rotator">Zero Pressure.</div>
       <h1>Not Just Your Agent,<br><em>Your Advocate</em></h1>
       <p>San Tan Valley &amp; Florence REALTOR&reg; &mdash; I specialize in these markets because I know them cold. Honest guidance, zero pressure, straight answers. Your goals, your timeline, your call.</p>
       <div class="hero-btns">
@@ -255,61 +258,60 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
   <div class="container">
     <div class="stats-grid">
       <div class="stat-item">
-        <div class="stat-number" data-target="4" data-suffix="+">4+</div>
+        <div class="stat-number">4+</div>
         <div class="stat-label">Years Licensed in Arizona</div>
       </div>
       <div class="stat-item">
-        <div class="stat-number" data-target="5" data-decimal-target="5.0" data-suffix="&#9733;">5.0&#9733;</div>
+        <div class="stat-number">5.0&#9733;</div>
         <div class="stat-label">Average Client Rating</div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section intro">
   <div class="container">
     <div class="about-grid">
       <div class="about-photo">
-        <img src="images/brian-butler.jpg?v=202609031610" alt="Brian Butler REALTOR - Arizona Real Estate Agent">
+        <img src="images/brian-butler.jpg?v=202609031610" alt="Brian Butler REALTOR - Arizona Real Estate Agent" width="704" height="732" loading="lazy">
       </div>
       <div class="about-content">
         <div class="section-label">The Person Behind the Sign</div>
         <h2>My Job Isn't to Close the Deal &mdash; It's to Get You the Right One</h2>
         <p>Most people meet an agent a little guarded. Fair &mdash; real estate has earned that. So I do the opposite of what's expected: I slow down, walk the property with you, and point out what the listing photos don't show.</p>
         <p>First-time buyers are honestly my favorite part of this job. I'll explain what you're actually buying, connect you with a lender who picks up the phone, and make sure you understand every page before you sign it.</p>
-        <p style="font-family:var(--font-display);font-style:italic;color:var(--primary);font-size:1.15rem;">Your goals. Your timeline. Your call.</p>
-        <a href="about.html" class="btn btn-accent mt-2">More About Brian &rarr;</a>
+        <p class="motto">Your goals. Your timeline. Your call.</p>
+        <a href="about.html" class="text-link">More About Brian &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" style="padding:48px 0;">
+<section class="section search">
   <div class="container">
-    <div class="section-header" style="margin-bottom:24px;">
+    <div class="section-header" style="margin-bottom:32px;">
       <div class="section-label">Start Your Search</div>
       <h2 class="section-title">Find Your Next Home</h2>
     </div>
-    <div style="max-width:960px;margin:0 auto;border-radius:12px;overflow:hidden;box-shadow:0 4px 20px rgba(0,0,0,0.08);">
-      <iframe class="idx-widget-frame" id="homeIdxFrame" style="width:100%; border:none;" allowtransparency="true" frameBorder="0"></iframe>
-      <script>
-        // wide.php is a fixed-width desktop widget that doesn't reflow for
-        // mobile (confirmed blank on narrow screens no matter the iframe
-        // height); embed.php is the same widget variant already proven to
-        // work at every size on search.html, so mobile gets that instead.
-        // Set entirely via JS (no static src) so only one variant ever loads.
-        document.getElementById('homeIdxFrame').src = window.matchMedia('(max-width:600px)').matches
-          ? 'https://brianbutler.exprealty.com/embed.php'
-          : 'https://brianbutler.exprealty.com/wide.php';
-      </script>
-    </div>
+    <form class="search-card" action="https://brianbutler.exprealty.com/index.php" method="get" target="_blank" rel="noopener">
+      <input type="hidden" name="quick" value="1">
+      <label class="wide"><span class="sr-only">City or ZIP code</span><input type="text" name="display" placeholder="ex. 'Florence', '85382'"></label>
+      <label class="full-sm"><span class="sr-only">Property type</span><select name="types[]"><optgroup label="Property type"><option value="1" selected>Single Family</option><option value="2">Condos</option><option value="5">Land</option><option value="8">Mobile Home</option><option value="21">Season Rental</option><option value="31">Townhouse</option></optgroup><optgroup label="Listing status"><option value="0">Active</option><option value="55">Pending</option><option value="56">Contingent</option><option value="59">Backup</option></optgroup></select></label>
+      <label><span class="sr-only">Bedrooms</span><select name="beds"><option value="0">Beds</option><option value="1">1+</option><option value="2">2+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></label>
+      <label><span class="sr-only">Bathrooms</span><select name="baths"><option value="0">Baths</option><option value="1">1+</option><option value="1.5">1.5+</option><option value="2">2+</option><option value="2.5">2.5+</option><option value="3">3+</option><option value="4">4+</option><option value="5">5+</option><option value="6">6+</option></select></label>
+      <label><span class="sr-only">Minimum price</span><select name="min"><option value="0">Min</option><option value="25000">$25,000</option><option value="50000">$50,000</option><option value="75000">$75,000</option><option value="100000">$100,000</option><option value="125000">$125,000</option><option value="150000">$150,000</option><option value="175000">$175,000</option><option value="200000">$200,000</option><option value="250000">$250,000</option><option value="300000">$300,000</option><option value="350000">$350,000</option><option value="400000">$400,000</option><option value="450000">$450,000</option><option value="500000">$500,000</option><option value="550000">$550,000</option><option value="600000">$600,000</option><option value="650000">$650,000</option><option value="700000">$700,000</option><option value="750000">$750,000</option><option value="800000">$800,000</option><option value="850000">$850,000</option><option value="900000">$900,000</option><option value="950000">$950,000</option><option value="1000000">$1,000,000</option><option value="1050000">$1,050,000</option><option value="1100000">$1,100,000</option><option value="1150000">$1,150,000</option><option value="1200000">$1,200,000</option><option value="1250000">$1,250,000</option><option value="1300000">$1,300,000</option><option value="1350000">$1,350,000</option><option value="1400000">$1,400,000</option><option value="1450000">$1,450,000</option><option value="1500000">$1,500,000</option><option value="1550000">$1,550,000</option><option value="1600000">$1,600,000</option><option value="1650000">$1,650,000</option><option value="1700000">$1,700,000</option><option value="1750000">$1,750,000</option><option value="1800000">$1,800,000</option><option value="1850000">$1,850,000</option><option value="1900000">$1,900,000</option><option value="1950000">$1,950,000</option><option value="2000000">$2,000,000</option><option value="5000000">$5,000,000</option><option value="10000000">$10,000,000</option></select></label>
+      <label><span class="sr-only">Maximum price</span><select name="max"><option value="100000000">Max</option><option value="50000">$50,000</option><option value="75000">$75,000</option><option value="100000">$100,000</option><option value="125000">$125,000</option><option value="150000">$150,000</option><option value="175000">$175,000</option><option value="200000">$200,000</option><option value="250000">$250,000</option><option value="300000">$300,000</option><option value="350000">$350,000</option><option value="400000">$400,000</option><option value="450000">$450,000</option><option value="500000">$500,000</option><option value="550000">$550,000</option><option value="600000">$600,000</option><option value="650000">$650,000</option><option value="700000">$700,000</option><option value="750000">$750,000</option><option value="800000">$800,000</option><option value="850000">$850,000</option><option value="900000">$900,000</option><option value="950000">$950,000</option><option value="1000000">$1,000,000</option><option value="1050000">$1,050,000</option><option value="1100000">$1,100,000</option><option value="1150000">$1,150,000</option><option value="1200000">$1,200,000</option><option value="1250000">$1,250,000</option><option value="1300000">$1,300,000</option><option value="1350000">$1,350,000</option><option value="1400000">$1,400,000</option><option value="1450000">$1,450,000</option><option value="1500000">$1,500,000</option><option value="1550000">$1,550,000</option><option value="1600000">$1,600,000</option><option value="1650000">$1,650,000</option><option value="1700000">$1,700,000</option><option value="1750000">$1,750,000</option><option value="1800000">$1,800,000</option><option value="1850000">$1,850,000</option><option value="1900000">$1,900,000</option><option value="1950000">$1,950,000</option><option value="2000000">$2,000,000</option><option value="5000000">$5,000,000</option><option value="10000000">$10,000,000</option><option value="15000000">$15,000,000</option></select></label>
+      <button type="submit" class="btn">Search Property</button>
+    </form>
     <div class="text-center mt-2">
-      <a href="search.html" style="font-size:0.9rem;color:var(--accent);font-weight:500;">Advanced Search &rarr;</a>
+      <a href="search.html" class="text-link">Advanced Search &rarr;</a>
     </div>
   </div>
 </section>
 
-<section class="section">
+<div class="slot photo-band" data-slot="P2"><svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#B97C55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#9C4A2B" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg><span class="slot-note">P2: community entrance or tree-lined street. 2400x1030.</span></div>
+
+<section class="section values">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Why Work With Brian</div>
@@ -318,32 +320,32 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
     <div class="card-grid">
       <div class="card">
-        <div class="card-icon">🎯</div>
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg></div>
         <h3>Your Goals Come First</h3>
         <p>Every decision is based on what's right for you. I'm here to help you find a home YOU choose &mdash; not one I think you should buy.</p>
       </div>
       <div class="card">
-        <div class="card-icon">💬</div>
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg></div>
         <h3>Honest, Always</h3>
         <p>I'll tell you the truth about pricing, home condition, and market realities &mdash; even when it's not what you want to hear.</p>
       </div>
       <div class="card">
-        <div class="card-icon">📱</div>
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"/></svg></div>
         <h3>Always Responsive</h3>
         <p>Your questions matter. I'm always a quick call or text away &mdash; morning, evening, weekends. You'll never feel ignored.</p>
       </div>
       <div class="card">
-        <div class="card-icon">🏠</div>
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
         <h3>Local Expertise</h3>
         <p>Specializing in San Tan Valley and Florence. Deep knowledge of communities like Pecan Creek and Johnson Ranch, the Florence land market, and what's actually worth buying in these areas.</p>
       </div>
       <div class="card">
-        <div class="card-icon">🤝</div>
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m11 17 2 2a1 1 0 1 0 3-3"/><path d="m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="m21 3 1 11h-2"/><path d="M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></svg></div>
         <h3>No Pressure, Ever</h3>
         <p>Your timeline is your timeline. Whether you're ready now or six months from now, I'm here when you need me.</p>
       </div>
       <div class="card">
-        <div class="card-icon">⭐</div>
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z"/></svg></div>
         <h3>Proven Results</h3>
         <p>5.0 star rating across all reviews (100% five-star), 4+ years licensed in Arizona, and 15 neighborhood guides covering 2 cities. My clients consistently praise my patience, responsiveness, and genuine care.</p>
       </div>
@@ -351,126 +353,146 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
   </div>
 </section>
 
-<section class="section">
+<section class="section reviews">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Client Reviews</div>
       <h2 class="section-title">Don't Take My Word For It</h2>
-      <p style="text-align:center;color:var(--gray-700);max-width:600px;margin:0 auto;">A perfect 5.0 rating &mdash; and the same three words keep coming up: patient, honest, responsive.</p>
+      <p class="reviews-intro">A perfect 5.0 rating &mdash; and the same three words keep coming up: patient, honest, responsive.</p>
+      <p class="reviews-source">13 reviews: <a href="https://www.zillow.com/profile/BrianButlerAZ" target="_blank" rel="noopener">8 on Zillow</a>, <a href="https://www.google.com/maps?cid=6201850357912659622" target="_blank" rel="noopener">5 on Google</a></p>
     </div>
-    <div class="reviews-carousel" id="homeReviewsCarousel">
+    <div class="reviews-layout">
+    <div class="slot" data-slot="P3"><span class="slot-note">P3: keys or front door, vertical 1200x1500</span></div>
+    <div class="reviews-carousel" id="homeReviewsCarousel" aria-roledescription="carousel">
       <div class="reviews-carousel-track">
         <div class="reviews-carousel-slide active">
           <div class="review-stars">★★★★★</div>
           <blockquote class="review-text">"Brian was amazing to work with. He was understanding of the home dynamic we needed to fit our unique situation and allowed us to continue looking until we found the right home for us - Never rushing us to settle for less than what we needed!"</blockquote>
-          <div class="review-author">&mdash; Casiel, Coolidge</div>
+          <div class="review-author">&mdash; Casiel, Coolidge &middot; Zillow review</div>
         </div>
         <div class="reviews-carousel-slide">
           <div class="review-stars">★★★★★</div>
           <blockquote class="review-text">"Brian went above and beyond! He took the time to hear what I was needing and wanting from a home and community. He showed me the perfect new home and community that will make me feel safe and secure with my young son. EXCELLENT GUY AND REALTOR!"</blockquote>
-          <div class="review-author">&mdash; First-Time Buyer, San Tan Valley</div>
+          <div class="review-author">&mdash; First-Time Buyer, San Tan Valley &middot; Zillow review</div>
         </div>
         <div class="reviews-carousel-slide">
           <div class="review-stars">★★★★★</div>
           <blockquote class="review-text">"Brian was an outstanding person to work with. He is incredibly kind and patient with his clients. He listened to our wants and needs and was extremely knowledgeable about all things related to home buying. We cannot recommend him enough."</blockquote>
-          <div class="review-author">&mdash; First-Time Buyer, Chandler</div>
+          <div class="review-author">&mdash; First-Time Buyer, Chandler &middot; Zillow review</div>
         </div>
         <div class="reviews-carousel-slide">
           <div class="review-stars">★★★★★</div>
           <blockquote class="review-text">"Brian was excellent on finding new homes for us. Really was open and available. He came with a lot of knowledge and recommended information for me and my wife for our first time buying a home."</blockquote>
-          <div class="review-author">&mdash; Kody, Chandler</div>
+          <div class="review-author">&mdash; Kody, Chandler &middot; Zillow review</div>
         </div>
         <div class="reviews-carousel-slide">
           <div class="review-stars">★★★★★</div>
           <blockquote class="review-text">"You will be at good hands with Brian for your real estate needs. He is professional, extremely punctual, and methodical. He patiently listened to our needs and wants, walked us through the steps from making an offer to the closing."</blockquote>
-          <div class="review-author">&mdash; Homebuyer, Gilbert</div>
+          <div class="review-author">&mdash; Homebuyer, Gilbert &middot; Zillow review</div>
         </div>
         <div class="reviews-carousel-slide">
           <div class="review-stars">★★★★★</div>
           <blockquote class="review-text">"Brian did an amazing job in helping us purchase our condo. This was our first home purchase and his enthusiasm and helpfulness got us through the process with less stress than it could have been. Always very responsive."</blockquote>
-          <div class="review-author">&mdash; Chrysta, Mesa</div>
+          <div class="review-author">&mdash; Chrysta, Mesa &middot; Zillow review</div>
         </div>
         <div class="reviews-carousel-slide">
           <div class="review-stars">★★★★★</div>
           <blockquote class="review-text">"Brian helped me purchase a home. He was most helpful in all the closing aspects...Brian found a contractor for me to make the necessary adjustment to the house."</blockquote>
-          <div class="review-author">&mdash; Marcia, Mesa</div>
+          <div class="review-author">&mdash; Marcia, Mesa &middot; Zillow review</div>
+        </div>
+        <div class="reviews-carousel-slide">
+          <div class="review-stars">★★★★★</div>
+          <blockquote class="review-text">"We had an incredible experience working with Brian! He was very patient with us, answered all our questions and went above and beyond what we expected!"</blockquote>
+          <div class="review-author">&mdash; Gretchen D. &middot; Google review</div>
+        </div>
+        <div class="reviews-carousel-slide">
+          <div class="review-stars">★★★★★</div>
+          <blockquote class="review-text">"Brian was great to work with. He was always willing to change things as our wants and needs changed. He was always quick to respond to our calls or texts and if unfamiliar with some of our crazy ideas or questions, he would reach out to his team for clarification."</blockquote>
+          <div class="review-author">&mdash; Sharyl S. &middot; Zillow review</div>
         </div>
       </div>
-      <div class="reviews-carousel-dots" id="homeReviewsDots"></div>
+      <div class="reviews-controls">
+        <button type="button" class="reviews-arrow" data-dir="-1" aria-label="Previous review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button>
+        <div class="reviews-carousel-dots" id="homeReviewsDots"></div>
+        <button type="button" class="reviews-arrow" data-dir="1" aria-label="Next review"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+    </div>
     </div>
     <div class="text-center mt-4">
-      <a href="reviews.html" class="btn btn-accent">Read All Reviews &rarr;</a>
+      <a href="reviews.html" class="btn btn-light">Read All Reviews &rarr;</a>
     </div>
   </div>
 </section>
 
-<section class="section section-alt">
+<section class="section faq">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Common Questions</div>
       <h2 class="section-title">Straight Answers to Real Questions</h2>
     </div>
-    <div style="max-width:800px;margin:0 auto;display:flex;flex-direction:column;gap:24px;">
-      <div style="background:var(--white);border-radius:12px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-        <h3 style="color:var(--primary);font-size:1.05rem;margin-bottom:10px;">What areas do you specialize in?</h3>
-        <p style="color:var(--gray-700);line-height:1.75;margin:0;">I specialize in San Tan Valley and Florence, two Pinal County cities covered by 15 neighborhood guides on this site. I know these markets cold &mdash; from the difference between communities like Pecan Creek and Johnson Ranch to which land parcels in Florence actually make sense. If you're buying or selling in these areas, I can give you straight answers based on actual local knowledge.</p>
-      </div>
-      <div style="background:var(--white);border-radius:12px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-        <h3 style="color:var(--primary);font-size:1.05rem;margin-bottom:10px;">Do you work with first-time buyers?</h3>
-        <p style="color:var(--gray-700);line-height:1.75;margin:0;">Absolutely. First-time buyers are honestly one of my favorite parts of this job. I'll walk you through the entire process, explain what you're actually buying, connect you with a great lender, and make sure you understand everything before you sign. No pressure, no rushing &mdash; just honest guidance from start to close.</p>
-      </div>
-      <div style="background:var(--white);border-radius:12px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-        <h3 style="color:var(--primary);font-size:1.05rem;margin-bottom:10px;">What makes you different from other agents?</h3>
-        <p style="color:var(--gray-700);line-height:1.75;margin:0;">I don't believe in high-pressure sales tactics. I'm not going to rush you into decisions or tell you what you want to hear just to close a deal. My job is to show you exactly what you're buying, fight hard for you during negotiations, and make sure you understand these markets before you commit. Not just your agent &mdash; your advocate.</p>
-      </div>
-      <div style="background:var(--white);border-radius:12px;padding:28px 32px;box-shadow:0 2px 12px rgba(0,0,0,0.06);">
-        <h3 style="color:var(--primary);font-size:1.05rem;margin-bottom:10px;">How do I get started?</h3>
-        <p style="color:var(--gray-700);line-height:1.75;margin:0;">Just call or text me at <a href="tel:4808109255" style="color:var(--accent);font-weight:500;">480-810-9255</a>, or email <a href="mailto:Brian@thebutlerrealty.com" style="color:var(--accent);font-weight:500;">Brian@thebutlerrealty.com</a>. We'll have a conversation about what you're looking for &mdash; no obligation, no sales pitch. If working together makes sense, great. If not, that's fine too.</p>
-      </div>
+    <div class="faq-list">
+      <details class="faq-item" open>
+        <summary><h3>What areas do you specialize in?</h3></summary>
+        <p>I specialize in San Tan Valley and Florence, two Pinal County cities covered by 15 neighborhood guides on this site. I know these markets cold &mdash; from the difference between communities like Pecan Creek and Johnson Ranch to which land parcels in Florence actually make sense. If you're buying or selling in these areas, I can give you straight answers based on actual local knowledge.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>Do you work with first-time buyers?</h3></summary>
+        <p>Absolutely. First-time buyers are honestly one of my favorite parts of this job. I'll walk you through the entire process, explain what you're actually buying, connect you with a great lender, and make sure you understand everything before you sign. No pressure, no rushing &mdash; just honest guidance from start to close.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>What makes you different from other agents?</h3></summary>
+        <p>I don't believe in high-pressure sales tactics. I'm not going to rush you into decisions or tell you what you want to hear just to close a deal. My job is to show you exactly what you're buying, fight hard for you during negotiations, and make sure you understand these markets before you commit. Not just your agent &mdash; your advocate.</p>
+      </details>
+      <details class="faq-item">
+        <summary><h3>How do I get started?</h3></summary>
+        <p>Just call or text me at <a href="tel:4808109255">480-810-9255</a>, or email <a href="mailto:Brian@thebutlerrealty.com">Brian@thebutlerrealty.com</a>. We'll have a conversation about what you're looking for &mdash; no obligation, no sales pitch. If working together makes sense, great. If not, that's fine too.</p>
+      </details>
     </div>
   </div>
 </section>
 
-<section class="section">
+<section class="section tools">
   <div class="container">
     <div class="section-header">
       <div class="section-label">Free Tools</div>
       <h2 class="section-title">Run the Numbers Before You Call</h2>
     </div>
     <div class="card-grid">
-      <div class="download-card">
-        <h3>🧮 Mortgage Payment Calculator</h3>
+      <div class="download-card tool-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01M12 10h.01M8 10h.01M12 14h.01M8 14h.01M12 18h.01M8 18h.01"/></svg></div>
+        <h3>Mortgage Payment Calculator</h3>
         <p>See an estimated monthly payment with taxes, insurance and HOA included. Adjust the sliders to fit your budget.</p>
-        <a href="buyers.html#calculator" class="btn btn-accent">Try the Calculator &rarr;</a>
+        <a href="buyers.html#calculator" class="tool-link">Try the Calculator &rarr;</a>
       </div>
-      <div class="download-card">
-        <h3>🧭 Moving to the Area?</h3>
+      <div class="download-card tool-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Moving to the Area?</h3>
         <p>The commute, schools, water and new-construction questions to settle before you buy in San Tan Valley or Florence.</p>
-        <a href="moving-to-san-tan-valley.html" class="btn btn-accent">Read the Moving Guide &rarr;</a>
+        <a href="moving-to-san-tan-valley.html" class="tool-link">Read the Moving Guide &rarr;</a>
       </div>
-      <div class="download-card">
-        <h3>📈 This Month's Market Data</h3>
+      <div class="download-card tool-card">
+        <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="m19 9-5 5-4-4-3 3"/></svg></div>
+        <h3>This Month's Market Data</h3>
         <p>Sold listings, new listings, and months of supply for San Tan Valley and Florence, updated monthly. <span data-home-market-stats>October 2026: 214 sold listings, a 98.9% sold-to-list ratio, and 96 days average on market.</span></p>
-        <a href="market-updates.html" class="btn btn-accent">See the Numbers &rarr;</a>
+        <a href="market-updates.html" class="tool-link">See the Numbers &rarr;</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section section-dark">
-  <div class="container" style="text-align:center;">
-    <h2 style="font-family:var(--font-display);font-size:clamp(1.5rem,2.5vw,2rem);margin-bottom:12px;">Curious What Your Home Is Worth?</h2>
-    <p style="color:rgba(255,255,255,0.75);margin-bottom:24px;font-size:1rem;">Get a free, no-obligation home value report based on real MLS data &mdash; delivered within 2 business days.</p>
-    <a href="home-value.html" class="btn" style="background:var(--white);color:var(--primary);font-weight:700;">Get My Free Home Value Report &rarr;</a>
-  </div>
-</section>
-<div class="cta-banner">
+<section class="finale">
+  <div class="slot" data-slot="P4"><svg class="ridge" viewBox="0 0 1440 200" preserveAspectRatio="none" aria-hidden="true"><path fill="#143A55" d="M0 200V120L150 70l110 34 170-84 130 76 120-38 190 72 150-96 140 70 130-40 150 66v70Z"/><path fill="#0F2D45" d="M0 200v-42l210-38 180 36 230-52 240 60 200-34 220 30 160-26v66Z"/></svg><span class="slot-note">P4: patio or street at dusk, 2400x1200</span></div>
   <div class="container">
     <h2>Ready to Make Your Move?</h2>
     <p>Whether you're buying, selling, or just have questions &mdash; I'm here to help.</p>
     <a href="contact.html" class="btn">Let's Talk &rarr;</a>
+    <div class="finale-second">
+      <h2>Curious What Your Home Is Worth?</h2>
+      <p>Get a free, no-obligation home value report based on real MLS data &mdash; delivered within 2 business days.</p>
+      <a href="home-value.html" class="text-link">Get My Free Home Value Report &rarr;</a>
+    </div>
   </div>
-</div>
+</section>
 
 <!-- Hidden static copy so Netlify's build-time form scanner registers "lead-popup" —
      the real popup is injected at runtime by js/site-enhancements.js and posts to this
@@ -531,7 +553,7 @@ src="https://www.facebook.com/tr?id=613631230446097&ev=PageView&noscript=1"
     </div>
   </div>
   <div style="text-align:center;padding:20px 0 0;">
-      <img src="images/hud-realtor-mls-white.png" alt="Equal Housing Opportunity | REALTOR | MLS" style="height:40px;width:auto;">
+      <img src="images/compliance-badge-horizontal-white.svg" class="compliance-badge" alt="Equal Housing Opportunity | REALTOR" width="124" height="64">
     </div>
     <div class="footer-bottom">
     &copy; 2026 Brian Butler | REALTOR&reg; | eXp Realty | License # SA701819000. Information deemed reliable but not guaranteed. <a href="privacy.html" style="color:inherit;text-decoration:underline;">Privacy Policy</a>
@@ -544,97 +566,49 @@ document.querySelectorAll('.nav-links a').forEach(a=>{if(a.getAttribute('href')=
 
 <script>
 (function(){
-  var track = document.querySelector('#homeReviewsCarousel .reviews-carousel-track');
+  var root = document.getElementById('homeReviewsCarousel');
+  if (!root) return;
+  var slides = root.querySelectorAll('.reviews-carousel-slide');
   var dotsWrap = document.getElementById('homeReviewsDots');
-  if (!track || !dotsWrap) return;
-  var slides = track.querySelectorAll('.reviews-carousel-slide');
-  var current = 0;
-  var timer;
-
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var current = 0, timer;
   slides.forEach(function(_, i){
     var dot = document.createElement('button');
     dot.type = 'button';
     dot.setAttribute('aria-label', 'Show review ' + (i + 1));
     if (i === 0) dot.classList.add('active');
-    dot.addEventListener('click', function(){ goTo(i); resetTimer(); });
+    dot.addEventListener('click', function(){ goTo(i); });
     dotsWrap.appendChild(dot);
   });
   var dots = dotsWrap.querySelectorAll('button');
-
   function goTo(i){
-    slides[current].classList.remove('active');
-    dots[current].classList.remove('active');
-    current = i;
-    slides[current].classList.add('active');
-    dots[current].classList.add('active');
+    slides[current].classList.remove('active'); dots[current].classList.remove('active');
+    current = (i + slides.length) % slides.length;
+    slides[current].classList.add('active'); dots[current].classList.add('active');
   }
-  function next(){ goTo((current + 1) % slides.length); }
-  function resetTimer(){ clearInterval(timer); timer = setInterval(next, 5500); }
-  resetTimer();
+  function stop(){ clearInterval(timer); }
+  function play(){ stop(); if (!still) timer = setInterval(function(){ goTo(current + 1); }, 8000); }
+  root.querySelectorAll('.reviews-arrow').forEach(function(b){
+    b.addEventListener('click', function(){ goTo(current + Number(b.dataset.dir)); });
+  });
+  /* Anyone reading or using the controls stops the auto-advance for good. */
+  var held = false;
+  ['pointerdown','focusin'].forEach(function(ev){ root.addEventListener(ev, function(){ held = true; stop(); }); });
+  root.addEventListener('mouseenter', stop);
+  root.addEventListener('mouseleave', function(){ if (!held) play(); });
+  play();
 })();
-</script>
 
-<script>
 (function(){
-  /* ---- Hero rotator ---- */
-  var phrases = ['Zero Pressure.', 'Straight Answers.', 'Your Timeline.', 'Your Goals, Your Call.'];
-  var rotatorEl = document.getElementById('heroRotator');
-  if (rotatorEl) {
-    var idx = 0;
-    setInterval(function(){
-      rotatorEl.style.opacity = 0;
-      setTimeout(function(){
-        idx = (idx + 1) % phrases.length;
-        rotatorEl.textContent = phrases[idx];
-        rotatorEl.style.opacity = 1;
-      }, 300);
-    }, 2800);
-  }
-
-  /* ---- Scroll cue ---- */
-  var scrollCue = document.getElementById('scrollCue');
-  if (scrollCue) {
-    scrollCue.addEventListener('click', function(){
-      var statsBar = document.querySelector('.stats-bar');
-      if (statsBar) statsBar.scrollIntoView({ behavior: 'smooth' });
-    });
-  }
-
-  /* ---- Animated stat counters (run once, when scrolled into view) ---- */
-  var statEls = document.querySelectorAll('.stat-number');
-  if (statEls.length && 'IntersectionObserver' in window) {
-    var animateStat = function(el){
-      var target = parseFloat(el.getAttribute('data-target')) || 0;
-      var decimalTarget = el.getAttribute('data-decimal-target');
-      var suffix = el.getAttribute('data-suffix') || '';
-      var duration = 1200;
-      var start = null;
-      function step(ts){
-        if (!start) start = ts;
-        var progress = Math.min((ts - start) / duration, 1);
-        var eased = 1 - Math.pow(1 - progress, 3);
-        var current = decimalTarget
-          ? (eased * parseFloat(decimalTarget)).toFixed(1)
-          : Math.round(eased * target);
-        el.textContent = current + suffix;
-        if (progress < 1) requestAnimationFrame(step);
-      }
-      requestAnimationFrame(step);
-    };
-    var statObserver = new IntersectionObserver(function(entries){
-      entries.forEach(function(entry){
-        if (entry.isIntersecting) {
-          animateStat(entry.target);
-          statObserver.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.5 });
-    statEls.forEach(function(el){ statObserver.observe(el); });
-  }
+  var cue = document.getElementById('scrollCue');
+  if (cue) cue.addEventListener('click', function(){
+    var stats = document.querySelector('.stats-bar');
+    if (stats) stats.scrollIntoView({ behavior: 'smooth' });
+  });
 })();
 </script>
 
-<script src="/js/site-enhancements.js?v=202611151900" defer></script>
+<script src="/js/site-enhancements.js?v=202612110900" defer></script>
 
 </body>
 </html>
