@@ -198,3 +198,12 @@
   .rd .footer-bottom a{display:inline-block;padding:12px 4px;}
 }
 .rd .nav-brand{min-height:44px;}
+
+/* Photo treatment */
+.rd .hero>.slot:has(img)::after{background:linear-gradient(180deg,rgba(12,36,55,.55) 0%,rgba(12,36,55,.5) 60%,rgba(12,36,55,.2) 100%);}
+.rd .hero>.slot img{object-position:50% 60%;}
+.rd .hero-content h1,.rd .hero-content p,.rd .hero-rotator{text-shadow:0 1px 12px rgba(6,22,36,.55);}
+.rd .hero .btn-outline{background:rgba(12,36,55,.55);}
+.rd .photo-band img{object-position:50% 55%;}
+.rd .hero>.slot:has(img)::after{background:linear-gradient(180deg,rgba(12,36,55,.5) 0%,rgba(12,36,55,.45) 55%,rgba(12,36,55,.2) 75%,rgba(12,36,55,.1) 100%);}
+@media(max-width:768px){.rd .reviews-layout>.slot:has(img){aspect-ratio:4/5;width:100%;max-width:320px;margin:0 auto;}}
