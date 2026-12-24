@@ -42,7 +42,7 @@ PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS = PROJECT_ROOT / "downloads"
 
 ID_LINE = "Brian Butler, REALTOR&reg; &nbsp;|&nbsp; eXp Realty &nbsp;|&nbsp; License # SA701819000"
-CONTACT = "480-810-9255 &nbsp;&bull;&nbsp; Brian@thebutlerrealty.com &nbsp;&bull;&nbsp; thebutlerrealty.com"
+CONTACT = "520-866-0008 &nbsp;&bull;&nbsp; brian@rockwellrealestate.com &nbsp;&bull;&nbsp; thebutlerrealty.com"
 GENERAL_DISCLAIMER = (
     "This guide is general information, not financial, legal, tax, or investment advice. "
     "Programs, rules, timelines, and costs vary and change; confirm specifics with your lender, "
@@ -94,12 +94,12 @@ def render_blocks(blocks):
 
 CSS = """
   @page { size: Letter; margin: 0.6in 0.7in 0.8in 0.7in;
-    @bottom-center { content: 'Brian Butler, REALTOR®  |  eXp Realty  |  License # SA701819000  |  480-810-9255  |  thebutlerrealty.com'; font-size:7.5pt; color:#555566; font-family:'Segoe UI',Arial,sans-serif; } }
+    @bottom-center { content: 'Brian Butler, REALTOR®  |  eXp Realty  |  License # SA701819000  |  520-866-0008  |  thebutlerrealty.com'; font-size:7.5pt; color:#222222; font-family:'Segoe UI',Arial,sans-serif; } }
   @page :first { @bottom-center { content: ''; } }
-  :root { --primary:#1B4F72; --accent:#2E86C1; --light:#EBF5FB; --gray:#555566; --dark:#1a1a2e; }
+  :root { --primary:#173863; --accent:#225290; --light:#EBEFF2; --gray:#222222; --dark:#173863; }
   * { box-sizing:border-box; }
-  body { font-family:'Segoe UI','DM Sans',Arial,sans-serif; color:#2d2d3a; font-size:10.5pt; line-height:1.5; margin:0; }
-  h1,h2,h3 { font-family:Georgia,'Playfair Display',serif; color:var(--primary); }
+  body { font-family:'Manrope','Segoe UI',Arial,sans-serif; color:#222222; font-size:10.5pt; line-height:1.5; margin:0; }
+  h1,h2,h3 { font-family:'Bebas Neue',Oswald,sans-serif; color:var(--primary); }
   h2 { font-size:15pt; margin:20px 0 6px; break-after:avoid; }
   h3 { font-size:12pt; margin:14px 0 4px; break-after:avoid; }
   p { margin:0 0 8px; }
@@ -110,36 +110,37 @@ CSS = """
   .tip { background:var(--light); border-left:4px solid var(--accent); border-radius:6px; padding:10px 14px; margin:10px 0; break-inside:avoid; }
   table { width:100%; border-collapse:collapse; margin:8px 0 12px; font-size:10pt; break-inside:avoid; }
   th { background:var(--primary); color:#fff; text-align:left; padding:7px 10px; }
-  td { padding:7px 10px; border-bottom:1px solid #dfe6ec; vertical-align:top; }
-  tr:nth-child(even) td { background:#f6fafc; }
+  td { padding:7px 10px; border-bottom:1px solid #EBEFF2; vertical-align:top; }
+  tr:nth-child(even) td { background:#EBEFF2; }
   .pb { break-after:page; }
   .cover { min-height:8.6in; display:flex; flex-direction:column; justify-content:center; break-after:page; }
   .cover .band { background:var(--primary); color:#fff; border-radius:12px; padding:26px 30px; }
-  .cover .band .who { font-family:Georgia,serif; font-size:17pt; font-weight:700; }
+  .cover .band .who { font-family:'Bebas Neue',Oswald,sans-serif; font-size:17pt; font-weight:700; }
   .cover .band .sub { font-size:10pt; opacity:.85; margin-top:2px; }
-  .cover img.icon { width:64px; height:64px; margin-bottom:12px; }
+  .cover img.icon { width:220px; height:auto; margin-bottom:12px; }
   .cover .kicker { color:var(--accent); font-weight:700; letter-spacing:.14em; text-transform:uppercase; font-size:9pt; margin:36px 0 6px; }
   .cover h1 { font-size:33pt; line-height:1.1; margin:0 0 12px; }
   .cover .tag { font-size:13pt; color:var(--gray); margin-bottom:6px; }
   .cover .area { margin-top:30px; font-size:10.5pt; color:var(--gray); }
   .endcard { background:var(--dark); color:#fff; border-radius:12px; padding:22px 26px; margin-top:22px; break-inside:avoid; }
   .endcard h2 { color:#fff; margin-top:0; } .endcard p { color:#e6ebf0; }
-  .endcard .contact { font-weight:700; color:#8cc6ec; margin-top:8px; }
-  .legal { margin-top:18px; border-top:1px solid #dfe6ec; padding-top:10px; font-size:8pt; color:var(--gray); display:flex; gap:12px; align-items:center; break-inside:avoid; }
+  .endcard .contact { font-weight:700; color:#EBEFF2; margin-top:8px; }
+  .legal { margin-top:18px; border-top:1px solid #EBEFF2; padding-top:10px; font-size:8pt; color:var(--gray); display:flex; gap:12px; align-items:center; break-inside:avoid; }
   .legal img { height:34px; }
   .nb { break-inside:avoid; margin-bottom:6px; }
   .nb h3 { margin-top:16px; font-size:12.5pt; }
   .fit { display:flex; gap:10px; margin:6px 0 10px; }
-  .fit div { flex:1; background:#f6fafc; border-top:3px solid var(--accent); border-radius:6px; padding:8px 11px; font-size:9.6pt; }
+  .fit div { flex:1; background:#EBEFF2; border-top:3px solid var(--accent); border-radius:6px; padding:8px 11px; font-size:9.6pt; }
   .fit div.no { border-top-color:#9a9aaa; } .fit b { color:var(--primary); display:block; margin-bottom:2px; }
 """
 
 
 def page(title, kicker, tagline, area_line, body_html):
     return f"""<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title><style>{CSS}</style></head><body>
+<html lang="en"><head><meta charset="utf-8"><title>{esc(title)}</title><style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap');{CSS}</style></head><body>
 <section class="cover">
-  <div class="band"><img class="icon" src="{img_url('butler-icon-white.png')}" alt="">
+  <div class="band"><img class="icon" src="{img_url('rockwell-white-horizontal-noBigR.png')}" alt="">
     <div class="who">Brian Butler</div>
     <div class="sub">REALTOR&reg; &nbsp;|&nbsp; eXp Realty &nbsp;|&nbsp; License # SA701819000</div></div>
   <div class="kicker">{esc(kicker)}</div>

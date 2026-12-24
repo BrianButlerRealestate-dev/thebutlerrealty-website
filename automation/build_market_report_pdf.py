@@ -177,14 +177,15 @@ def render_html(f):
 <html lang="en"><head><meta charset="utf-8">
 <title>{esc(month_year)} Market Report: {esc(area)}</title>
 <style>
+  @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Manrope:wght@400;600;700;800&display=swap');
   @page {{ size: Letter; margin: 0.45in 0.6in 0.45in 0.6in; }}
-  :root {{ --primary:#1B4F72; --accent:#2E86C1; --light:#EBF5FB; --gray:#555566; --dark:#1a1a2e; }}
+  :root {{ --primary:#173863; --accent:#225290; --light:#EBEFF2; --gray:#222222; --dark:#173863; }}
   * {{ box-sizing:border-box; }}
-  body {{ font-family:'Segoe UI','DM Sans',Arial,sans-serif; color:#2d2d3a; font-size:10pt; line-height:1.45; margin:0; }}
-  h1,h2,.serif {{ font-family:Georgia,'Playfair Display',serif; color:var(--primary); }}
+  body {{ font-family:'Manrope','Segoe UI',Arial,sans-serif; color:#222222; font-size:10pt; line-height:1.45; margin:0; }}
+  h1,h2,.serif {{ font-family:'Bebas Neue',Oswald,sans-serif; color:var(--primary); }}
   .band {{ background:var(--primary); color:#fff; border-radius:10px; padding:16px 24px; display:flex; align-items:center; gap:18px; }}
-  .band img {{ width:54px; height:54px; }}
-  .band .who {{ font-family:Georgia,serif; font-size:15pt; font-weight:700; letter-spacing:.02em; }}
+  .band img {{ width:190px; height:auto; }}
+  .band .who {{ font-family:'Bebas Neue',Oswald,sans-serif; font-size:15pt; font-weight:700; letter-spacing:.02em; }}
   .band .sub {{ font-size:9pt; opacity:.85; }}
   h1 {{ font-size:23pt; line-height:1.15; margin:14px 0 4px; }}
   .kicker {{ color:var(--accent); font-weight:700; letter-spacing:.12em; text-transform:uppercase; font-size:8.5pt; }}
@@ -192,24 +193,24 @@ def render_html(f):
   h2 {{ font-size:13.5pt; margin:16px 0 6px; }}
   table {{ width:100%; border-collapse:collapse; margin:6px 0 4px; font-size:10pt; }}
   th {{ background:var(--primary); color:#fff; text-align:left; padding:8px 10px; font-weight:600; }}
-  td {{ padding:6px 10px; border-bottom:1px solid #dfe6ec; vertical-align:top; }}
-  tr:nth-child(even) td {{ background:#f6fafc; }}
+  td {{ padding:6px 10px; border-bottom:1px solid #EBEFF2; vertical-align:top; }}
+  tr:nth-child(even) td {{ background:#EBEFF2; }}
   td.m {{ font-weight:600; width:34%; }} td.v {{ font-weight:700; color:var(--primary); width:20%; }}
   p {{ margin:0 0 8px; }}
   p.note {{ font-size:9pt; color:var(--gray); font-style:italic; margin-top:6px; }}
   .take {{ background:var(--dark); color:#fff; border-radius:10px; padding:16px 20px; margin:16px 0 4px; break-inside:avoid; }}
-  .take p {{ color:#eef2f6; }} .take .label {{ color:#8cc6ec; font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:8.5pt; margin-bottom:6px; }}
+  .take p {{ color:#EBEFF2; }} .take .label {{ color:#EBEFF2; font-weight:700; letter-spacing:.1em; text-transform:uppercase; font-size:8.5pt; margin-bottom:6px; }}
   .g {{ display:flex; gap:12px; padding:4px 0; border-bottom:1px solid #e6edf2; break-inside:avoid; }}
   .g b {{ flex:0 0 125px; color:var(--primary); }} .g span {{ color:#3a3a48; }}
   .cta {{ display:flex; gap:14px; margin-top:6px; }}
   .card {{ flex:1; background:var(--light); border-radius:10px; padding:14px 16px; break-inside:avoid; }}
-  .card h3 {{ margin:0 0 4px; font-family:Georgia,serif; color:var(--primary); font-size:12pt; }}
+  .card h3 {{ margin:0 0 4px; font-family:'Bebas Neue',Oswald,sans-serif; color:var(--primary); font-size:12pt; }}
   .contact {{ margin-top:12px; text-align:center; font-weight:600; color:var(--primary); }}
-  .fine {{ margin-top:10px; border-top:1px solid #dfe6ec; padding-top:10px; font-size:8pt; color:var(--gray); display:flex; gap:14px; align-items:center; break-inside:avoid; }}
+  .fine {{ margin-top:10px; border-top:1px solid #EBEFF2; padding-top:10px; font-size:8pt; color:var(--gray); display:flex; gap:14px; align-items:center; break-inside:avoid; }}
   .fine img.hud {{ height:34px; }} .fine img.exp {{ height:22px; }}
 </style></head><body>
 
-<div class="band"><img src="{img_url('butler-icon-white.png')}" alt="">
+<div class="band"><img src="{img_url('rockwell-white-horizontal-noBigR.png')}" alt="">
   <div><div class="who">Brian Butler</div>
   <div class="sub">REALTOR&reg; &nbsp;|&nbsp; eXp Realty &nbsp;|&nbsp; License # SA701819000</div></div></div>
 
@@ -234,7 +235,7 @@ def render_html(f):
   <div class="card"><h3>Thinking of buying?</h3>Tell me your price range and the areas you like, and I&rsquo;ll walk you through what&rsquo;s actually available and what it takes to win it.</div>
   <div class="card"><h3>Thinking of selling?</h3>Ask for a free, no-obligation home value analysis based on recent sales near you. See <b>thebutlerrealty.com/home-value</b>.</div>
 </div>
-<div class="contact">Call or text 480-810-9255 &nbsp;&bull;&nbsp; Brian@thebutlerrealty.com &nbsp;&bull;&nbsp; thebutlerrealty.com</div>
+<div class="contact">Call or text 520-866-0008 &nbsp;&bull;&nbsp; brian@rockwellrealestate.com &nbsp;&bull;&nbsp; thebutlerrealty.com</div>
 
 <div class="fine">
   <img class="hud" src="{img_url('hud-realtor-mls.png')}" alt="Equal Housing Opportunity, REALTOR, MLS">

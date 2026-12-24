@@ -6,13 +6,25 @@ Static HTML site (no build step) deployed on Netlify. Brian Butler is a real est
 
 Per a compliance call (2026-08-12), **"The Butler Realty" is retired as standalone
 wording** — brokerage identity is **eXp Realty**, and the personal brand is
-**"Brian Butler"**. The domain `thebutlerrealty.com`, Brian's email, and the
-butler-with-house icon mark are all still fine. The site was swept clean of the
+**"Brian Butler"**. The domain `thebutlerrealty.com` is still fine. The site was swept clean of the
 old wordmark; don't reintroduce "The Butler Realty" as visible text, in a logo,
 in `<title>`/meta, or in JSON-LD `name` fields. Agent identity that must appear
 on real estate content: `Brian Butler | eXp Realty | License SA701819000`.
 Never add "Each office is independently owned and operated" — that's franchise
 language and eXp is a single national brokerage.
+
+## Rockwell Group brand (Arizona, 2026-12-24)
+
+Source of truth: Notion page "Rockwell Brand Guidelines". It replaces the old Butler navy/steel
+blue, Playfair Display, DM Sans and the butler icon.
+
+- Colors: Rockwell Blue #173863, Accent Blue #225290, Mid Blue #235D89 (links), Signature Blue
+  #0D3F7A, Grey #737782, Light Panel #EBEFF2, White, Ink #222222. Never use eXp orange or blue in layouts.
+- Fonts: Bebas Neue (headlines, weight 400 only), Manrope (body), Barlow Condensed (small labels).
+- Logo: official files only, `images/rockwell-{white,color}-horizontal-noBigR.png`, at least 150px
+  wide. Never redraw, recolor or stretch.
+- Contact: 520-866-0008, brian@rockwellrealestate.com. Link to https://www.rockwellrealestate.com.
+- Keep the tagline "Not Just Your Agent, Your Advocate" and all /qr/ links.
 
 ## Deploy branch
 

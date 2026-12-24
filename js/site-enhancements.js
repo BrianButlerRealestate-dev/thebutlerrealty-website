@@ -265,12 +265,12 @@
   var CORNER_CSS =
     '.lead-corner{position:fixed;right:20px;bottom:20px;z-index:1500;width:min(340px,calc(100vw - 32px));opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s;}' +
     '.lead-corner.active{opacity:1;visibility:visible;transform:none;}' +
-    '.lead-corner .modal-box{transform:none;padding:20px;max-height:calc(100vh - 100px);border:1px solid #D5E0E9;box-shadow:0 12px 32px rgba(20,58,85,.22);}' +
+    '.lead-corner .modal-box{transform:none;padding:20px;max-height:calc(100vh - 100px);border:1px solid #EBEFF2;box-shadow:0 12px 32px rgba(23,56,99,.22);}' +
     '.lead-corner h3{font-size:1.05rem;padding-right:28px;}' +
     '.lead-corner p{font-size:.85rem;margin-bottom:12px;}' +
     '.lead-corner .form-group{margin-bottom:10px;}' +
     '.lead-corner .form-group input,.lead-corner .form-group select{padding:9px 12px;}' +
-    '.lead-corner .submit-btn{background:#1F6796;color:#fff;padding:12px 18px;}';
+    '.lead-corner .submit-btn{background:#235D89;color:#fff;padding:12px 18px;}';
 
   function showPopup() {
     if (shouldSkipPopup() || activeOverlay) return;
@@ -387,8 +387,8 @@
     var bar = document.createElement('div');
     bar.className = 'mobile-cta-bar';
     bar.innerHTML =
-      '<a class="primary" href="tel:4808109255" data-cta="call">Call Brian</a>' +
-      '<a href="sms:+14808109255" data-cta="text">Text Brian</a>';
+      '<a class="primary" href="tel:5208660008" data-cta="call">Call Brian</a>' +
+      '<a href="sms:+15208660008" data-cta="text">Text Brian</a>';
     bar.addEventListener('click', function (e) {
       var a = e.target.closest ? e.target.closest('a[data-cta]') : null;
       if (a && typeof window.gtag === 'function') {
