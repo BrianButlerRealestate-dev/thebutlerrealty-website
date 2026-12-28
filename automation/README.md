@@ -251,3 +251,12 @@ dashboard is ever down.
 every poll, including silent "file too fresh, skipping" lines -- useful for
 confirming the task is actually firing on schedule even when there's
 nothing to do.
+
+## Weekly mortgage rate hand-off (added 2026-12-28)
+
+Windows task **`ButlerWeeklyRate`** runs `weekly_rate_handoff.py` daily at 12:30 PM.
+When Freddie Mac's survey has a week newer than `mortgage-rates.html`, it writes the
+`Rate Update` hand-off into `content-queue-articles/`, and the 1 PM publish pass puts
+it live. No approval or Brian's Take is involved: the page's "This week" box holds a
+trend sentence built from the published averages. If the data can't be read or looks
+wrong, it writes nothing and shows a desktop notification.
