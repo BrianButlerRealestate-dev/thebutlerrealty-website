@@ -13,6 +13,7 @@ Usage: python weekly_rate_handoff.py [QUEUE_DIR]
 import csv
 import re
 import sys
+import time
 import urllib.request
 from datetime import date, datetime
 from pathlib import Path
@@ -70,7 +71,11 @@ def main(queue):
         raise ValueError("Freddie Mac rates look wrong")
 
     newest = max((p.name[:10] for p in queue.glob("*-weekly-mortgage-rate-update.md")), default="")
-    if week.isoformat() <= newest or week <= page_week():
+    shown = page_week()
+    sent = queue / f"{newest}-weekly-mortgage-rate-update.md"
+    if newest and shown.isoformat() < newest and time.time() - sent.stat().st_mtime > 20 * 3600:
+        raise ValueError(f"The {newest} rate file was written but the page still shows {shown}")
+    if week.isoformat() <= newest or week <= shown:
         return
     d30 = round(r30 - p30, 2)
     d15 = round(r15 - p15, 2)
