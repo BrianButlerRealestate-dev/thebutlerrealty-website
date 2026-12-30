@@ -15,7 +15,11 @@ hard-coded price ranges and assistance-program names that go stale, and East
 Valley city scope the business no longer targets.
 
 Content rules baked in (CLAUDE.md + Brian's direction):
-  * Identity is "Brian Butler | REALTOR(R) | eXp Realty | License # SA701819000".
+  * Identity is "Brian Butler | The Rockwell Group | eXp Realty | License SA701819000 |
+    Equal Housing Opportunity" (exact, never drop "License"), per Brian 2026-12-30.
+  * Service area (Brian 2026-12-30): home base San Tan Valley and Florence; main area the
+    East Valley; Phoenix, Scottsdale and all of Arizona with The Rockwell Group. Bio line:
+    "East Valley based, helping clients across Arizona with The Rockwell Group."
     No "The Butler Realty" wordmark, no franchise language (check_html enforces).
   * No dollar figures that change: no price ranges, closing-cost dollar amounts,
     HOA dollar amounts, vendor prices. Buyers are pointed to Brian ("call for
@@ -23,9 +27,9 @@ Content rules baked in (CLAUDE.md + Brian's direction):
   * No named down-payment-assistance programs. The guide says options exist and
     that Brian will connect the reader with a lender who can walk through them.
   * The neighborhood guide is generated FROM the site's own neighborhood pages
-    (neighborhoods/**), so it stays in sync with what's already published and
-    never says anything the site doesn't. Re-run this script after adding or
-    changing a neighborhood page.
+    (neighborhoods/**), including the East Valley city pages, so it stays in sync
+    with what's already published and never says anything the site doesn't.
+    Re-run this script after adding or changing a neighborhood or city page.
 
 Printing is shared with build_market_report_pdf.py (headless Edge, no pip deps).
 """
@@ -41,7 +45,8 @@ from build_market_report_pdf import ReportError, html_to_pdf, img_url  # noqa: E
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DOWNLOADS = PROJECT_ROOT / "downloads"
 
-ID_LINE = "Brian Butler, REALTOR&reg; &nbsp;|&nbsp; eXp Realty &nbsp;|&nbsp; License # SA701819000"
+ID_LINE = "Brian Butler | The Rockwell Group | eXp Realty | License SA701819000 | Equal Housing Opportunity"
+BIO_LINE = "East Valley based, helping clients across Arizona with The Rockwell Group."
 CONTACT = "520-866-0008 &nbsp;&bull;&nbsp; brian@rockwellrealestate.com &nbsp;&bull;&nbsp; thebutlerrealty.com"
 GENERAL_DISCLAIMER = (
     "This guide is general information, not financial, legal, tax, or investment advice. "
@@ -94,7 +99,7 @@ def render_blocks(blocks):
 
 CSS = """
   @page { size: Letter; margin: 0.6in 0.7in 0.8in 0.7in;
-    @bottom-center { content: 'Brian Butler, REALTOR®  |  eXp Realty  |  License # SA701819000  |  520-866-0008  |  thebutlerrealty.com'; font-size:7.5pt; color:#222222; font-family:'Segoe UI',Arial,sans-serif; } }
+    @bottom-center { content: 'Brian Butler  |  The Rockwell Group  |  eXp Realty  |  License SA701819000  |  Equal Housing Opportunity  |  520-866-0008'; font-size:7.5pt; color:#222222; font-family:'Segoe UI',Arial,sans-serif; } }
   @page :first { @bottom-center { content: ''; } }
   :root { --primary:#173863; --accent:#225290; --light:#EBEFF2; --gray:#222222; --dark:#173863; }
   * { box-sizing:border-box; }
@@ -142,7 +147,7 @@ def page(title, kicker, tagline, area_line, body_html):
 <section class="cover">
   <div class="band"><img class="icon" src="{img_url('rockwell-white-horizontal-noBigR.png')}" alt="">
     <div class="who">Brian Butler</div>
-    <div class="sub">REALTOR&reg; &nbsp;|&nbsp; eXp Realty &nbsp;|&nbsp; License # SA701819000</div></div>
+    <div class="sub">{ID_LINE}</div></div>
   <div class="kicker">{esc(kicker)}</div>
   <h1>{title_html(title)}</h1>
   <div class="tag">{esc(tagline)}</div>
@@ -150,7 +155,7 @@ def page(title, kicker, tagline, area_line, body_html):
 </section>
 {body_html}
 <div class="legal"><img src="{img_url('hud-realtor-mls.png')}" alt="Equal Housing Opportunity, REALTOR, MLS">
-  <div>{ID_LINE}, Arizona Department of Real Estate. {esc(GENERAL_DISCLAIMER)}</div></div>
+  <div>{ID_LINE}. REALTOR&reg;, licensed by the Arizona Department of Real Estate. {esc(GENERAL_DISCLAIMER)}</div></div>
 </body></html>"""
 
 
@@ -217,7 +222,7 @@ def buyer_guide():
             "New construction versus resale: new builds often come with builder incentives; resale homes may offer larger lots and mature landscaping.",
         ]),
         ("h3", "Where I Help"),
-        ("p", "San Tan Valley and Florence are my specialty, and that's where I live and know the streets best. I also help buyers and sellers throughout the greater Phoenix area and across Arizona, so wherever you're looking, reach out. Prices move with the market, so instead of printing a number that will be out of date next month, I'll send you what has actually closed in the areas you're considering over the last 90 days. For a monthly look at San Tan Valley and Florence, download my free market report at thebutlerrealty.com/resources, and see my neighborhood guides at thebutlerrealty.com/neighborhoods."),
+        ("p", "I'm East Valley based, helping clients across Arizona with The Rockwell Group. San Tan Valley and Florence are my home base, where I live and know the streets best, and my main service area is the East Valley, including Queen Creek, Gilbert, Chandler, Mesa, Apache Junction, Coolidge and Casa Grande. I also help buyers in Phoenix, Scottsdale and the rest of Arizona. Prices move with the market, so instead of printing a number that will be out of date next month, I'll send you what has actually closed in the areas you're considering over the last 90 days. For a monthly look at San Tan Valley and Florence, download my free market report at thebutlerrealty.com/resources, and see my neighborhood and city guides at thebutlerrealty.com/neighborhoods."),
 
         ("h2", "Step 3: Making an Offer"),
         ("p", "When you find the right home, we'll put together a strong offer. Here's what goes into it:"),
@@ -264,7 +269,7 @@ def buyer_guide():
                    "Whether you're six months out or ready to start looking this weekend, I'm here whenever you are. No pressure and no pitch, just a conversation about your goals. Down payment assistance options change often, so ask me and I'll connect you with a lender who can go over what's available.")
     return page("The First-Time Buyer's Guide to Homeownership", "Free Guide",
                 "From pre-approval to keys in hand, in plain English.",
-                "Serving Arizona, specializing in San Tan Valley & Florence.", render_blocks(blocks) + end)
+                BIO_LINE, render_blocks(blocks) + end)
 
 
 # ------------------------------------------------------------ seller checklist
@@ -352,7 +357,7 @@ def seller_guide():
                    "I'll walk through your home with you at no cost or obligation and tell you what's worth doing and what isn't. I can also put together a free home value analysis based on recent sales near you at thebutlerrealty.com/home-value.")
     return page("The Home Seller's Preparation Checklist", "Free Checklist",
                 "A room-by-room, week-by-week guide to getting market-ready.",
-                "Serving Arizona, specializing in San Tan Valley & Florence.", render_blocks(blocks) + end)
+                BIO_LINE, render_blocks(blocks) + end)
 
 
 # ------------------------------------------------------------ maintenance calendar
@@ -529,24 +534,29 @@ def neighborhood(path):
     return title, first, fit
 
 
-OTHER_CITIES = [
-    ("Gilbert", "Gilbert grew from a farming town into one of the East Valley's larger cities. Its Heritage District is a walkable downtown area with restaurants, bars, and shops, and its park system includes Freestone Park and the Riparian Preserve at Water Ranch, a popular spot for walking trails and bird watching. Community events include Gilbert Days and seasonal festivals.",
-     "Parts of Gilbert are served by Gilbert Public Schools, Higley Unified, and Chandler Unified, so verify the assigned schools by address."),
-    ("Mesa", "Mesa is the East Valley's largest city, with a wide range of home ages and styles, from established neighborhoods near downtown to newer master-planned communities in the southeast. Downtown Mesa has an arts district with museums and galleries, Mesa Riverview is a shopping and entertainment district, Sloan Park hosts Cactus League spring training, and Usery Mountain Regional Park offers hiking and mountain biking. Light rail runs through west Mesa into Tempe and Phoenix.",
-     "Mesa Unified is the largest district; Gilbert and Queen Creek districts serve parts of east Mesa. Verify the assigned schools by address. With older homes anywhere, a thorough inspection of systems such as HVAC, roofing, and plumbing is worth planning for."),
-    ("Chandler", "Chandler has a major technology and finance employment base and a walkable downtown with restaurants, boutiques, and entertainment venues. Tumbleweed Park and Veterans Oasis Park provide outdoor recreation, Chandler Fashion Center anchors the shopping, and annual events include the Ostrich Festival, the Chandler Jazz Festival, and the Tumbleweed Tree Lighting.",
-     "Most of Chandler is served by Chandler Unified School District. Verify the assigned schools by address."),
-    ("Queen Creek", "Queen Creek has grown from a farming community into a major new-construction market while keeping its agricultural roots. The Queen Creek Olive Mill, Schnepf Farms, pumpkin patches, and u-pick orchards give it a character you won't find elsewhere in the East Valley, and the town has trail systems and mountain access.",
-     "Queen Creek Unified serves most of the town, and Higley Unified serves some western areas. Verify the assigned schools by address."),
-    ("Apache Junction", "Apache Junction sits at the base of the Superstition Mountains. Lost Dutchman State Park offers hiking, the Apache Trail Scenic Drive is one of Arizona's best-known drives, and Canyon Lake and nearby Saguaro Lake offer boating and fishing. Retail is concentrated along the US-60 corridor, and housing includes a mix of site-built and manufactured homes.",
-     "Apache Junction Unified School District serves the area. Verify the assigned schools by address."),
-]
+# The other East Valley cities, summarized from the site's own city pages
+# (neighborhoods/{slug}.html) so the guide never says anything the site doesn't.
+OTHER_CITIES = ["queen-creek", "gilbert", "chandler", "mesa", "apache-junction", "coolidge", "casa-grande"]
+
+
+def city_fact(path, label):
+    """The value of one row of a city page's Quick facts table."""
+    m = _main(path)
+    row = re.search(r'<th scope="row">' + re.escape(label) + r'</th><td>(.*?)</td>', m, re.S)
+    if not row:
+        raise ReportError(f"{path.name}: no '{label}' row in Quick facts")
+    return _clean(row.group(1))
+
+
+def city_name(path):
+    h1 = _clean(re.search(r"<h1[^>]*>(.*?)</h1>", _main(path), re.S).group(1))
+    return h1.split(",")[0]
 
 
 def neighborhoods_guide():
     body = []
     body.append("<h2>About This Guide</h2>")
-    body.append("<p>San Tan Valley and Florence are my specialty. They're where I live and know the streets best, so those get the most detail here. I also help buyers and sellers throughout the greater Phoenix area and across Arizona, not only in these areas. Each San Tan Valley and Florence neighborhood below is summarized from my full neighborhood guides at thebutlerrealty.com/neighborhoods, where you'll find schools, getting around, and the tradeoffs to know about each one. Other East Valley cities follow at the end.</p>")
+    body.append("<p>I'm East Valley based, helping clients across Arizona with The Rockwell Group. San Tan Valley and Florence are my home base. They're where I live and know the streets best, so those get the most detail here. Each San Tan Valley and Florence neighborhood below is summarized from my full neighborhood guides at thebutlerrealty.com/neighborhoods, where you'll find schools, getting around, and the tradeoffs to know about each one. The rest of my East Valley service area follows at the end, and I also help buyers and sellers in Phoenix, Scottsdale and across Arizona.</p>")
     body.append("<p><b>About prices:</b> Prices move with the market, so this guide doesn't print a number that would be out of date next month. Call or text me and I'll send you what has actually closed in the area or neighborhood you're considering over the last 90 days. For monthly numbers for San Tan Valley and Florence, download my free market report at thebutlerrealty.com/resources.</p>")
     count = 0
     for n, (city, city_page, slugs) in enumerate(SECTIONS):
@@ -563,15 +573,18 @@ def neighborhoods_guide():
                 f"<div class='no'><b>Look elsewhere if</b>{esc(fit['Look elsewhere if'])}</div></div></div>"
             )
             count += 1
-    body.append("<h2 style='break-before:page'>Elsewhere in the East Valley</h2>")
-    body.append("<p>Here's a quick look at five other East Valley cities. Wherever you're looking, in these cities or anywhere else in Arizona, I'm glad to help. Tell me what matters to you and I'll help you compare areas.</p>")
-    for city, para, schools in OTHER_CITIES:
-        body.append(f"<div class='nb'><h3>{esc(city)}</h3><p>{esc(para)}</p><p>{esc(schools)}</p></div>")
+    body.append("<h2 style='break-before:page'>The Rest of the East Valley</h2>")
+    body.append(f"<p>The East Valley is my main service area. Here's a quick look at {len(OTHER_CITIES)} more cities, each summarized from its city guide at thebutlerrealty.com/neighborhoods, where you'll find the roads, utilities and questions to settle before you buy or sell there. Wherever you're looking, tell me what matters to you and I'll help you compare areas.</p>")
+    for slug in OTHER_CITIES:
+        path = PROJECT_ROOT / "neighborhoods" / f"{slug}.html"
+        paras = city_intro(path)
+        body.append(f"<div class='nb'><h3>{esc(city_name(path))}</h3><p>{esc(paras[0])}</p><p>{esc(paras[1])}</p>"
+                    f"<p><b>Schools:</b> {esc(city_fact(path, 'Schools'))}</p></div>")
     body.append(end_card("Not Sure Which Area Is Right for You?",
                          "That's what I'm here for. Tell me what matters most (schools, commute, space, amenities, budget) and I'll help you narrow it down. Sometimes the right neighborhood isn't the one you expected."))
     return page("East Valley Neighborhood Spotlights", "Free Guide",
-                f"An insider's look at the East Valley, with {count} San Tan Valley and Florence neighborhoods in detail.",
-                "Homes, schools, daily life, and the tradeoffs. I specialize in San Tan Valley & Florence.", "\n".join(body))
+                f"An insider's look at the East Valley: {count} San Tan Valley and Florence neighborhoods in detail, plus {len(OTHER_CITIES)} more cities.",
+                "Homes, schools, daily life, and the tradeoffs. " + BIO_LINE, "\n".join(body))
 
 
 # ------------------------------------------------------------ main
