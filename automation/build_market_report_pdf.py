@@ -42,6 +42,9 @@ IMAGES = PROJECT_ROOT / "images"
 
 NO_WINDOW = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
+# Exact identity line (Brian, 2026-12-30). Never drop the word "License".
+ID_LINE = "Brian Butler | The Rockwell Group | eXp Realty | License SA701819000 | Equal Housing Opportunity"
+
 BROWSER_CANDIDATES = [
     r"C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe",
     r"C:\Program Files\Microsoft\Edge\Application\msedge.exe",
@@ -212,7 +215,7 @@ def render_html(f):
 
 <div class="band"><img src="{img_url('rockwell-white-horizontal-noBigR.png')}" alt="">
   <div><div class="who">Brian Butler</div>
-  <div class="sub">REALTOR&reg; &nbsp;|&nbsp; eXp Realty &nbsp;|&nbsp; License # SA701819000</div></div></div>
+  <div class="sub">{ID_LINE}</div></div></div>
 
 <div class="kicker" style="margin-top:14px">Free Market Report</div>
 <h1>{esc(area)}<br>{esc(month_year)} Market Report</h1>
@@ -239,7 +242,7 @@ def render_html(f):
 
 <div class="fine">
   <img class="hud" src="{img_url('hud-realtor-mls.png')}" alt="Equal Housing Opportunity, REALTOR, MLS">
-  <div>Brian Butler, REALTOR&reg; &nbsp;|&nbsp; eXp Realty &nbsp;|&nbsp; License # SA701819000, Arizona Department of Real Estate. Data from {esc(f['SOURCE'])}; ARMLS may revise prior-month figures in later reports. This report is general market information, not financial, investment, or legal advice. Information deemed reliable but not guaranteed.</div>
+  <div>{ID_LINE}. REALTOR&reg;, licensed by the Arizona Department of Real Estate. Data from {esc(f['SOURCE'])}; ARMLS may revise prior-month figures in later reports. This report is general market information, not financial, investment, or legal advice. Information deemed reliable but not guaranteed.</div>
 </div>
 </body></html>"""
 
