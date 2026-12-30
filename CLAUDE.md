@@ -9,9 +9,28 @@ wording** — brokerage identity is **eXp Realty**, and the personal brand is
 **"Brian Butler"**. The domain `thebutlerrealty.com` is still fine. The site was swept clean of the
 old wordmark; don't reintroduce "The Butler Realty" as visible text, in a logo,
 in `<title>`/meta, or in JSON-LD `name` fields. Agent identity that must appear
-on real estate content: `Brian Butler | eXp Realty | License SA701819000`.
+on real estate content (exact, never drop the word License): `Brian Butler | The Rockwell Group | eXp Realty | License SA701819000 | Equal Housing Opportunity`.
+On a new page it must be visible without scrolling or opening hidden content. In bios and headers write `The Rockwell Group | eXp Realty`.
 Never add "Each office is independently owned and operated" — that's franchise
 language and eXp is a single national brokerage.
+
+## Service area (Brian approved 2026-12-30; replaces the old "San Tan Valley and Florence only" rule)
+
+- Home base: San Tan Valley and Florence, where Brian lives and where his reviews and sales are. Keep them as the anchor
+  for Google Business ranking and keep their URLs (`/neighborhoods/san-tan-valley`, `/neighborhoods/florence`) unchanged.
+- Main area: the East Valley — the home base plus Queen Creek, Gilbert, Chandler, Mesa, Apache Junction, Coolidge and
+  Casa Grande. Most content and market updates cover this area. Each has a city page at `/neighborhoods/{city}`.
+- Also serve: Phoenix, Scottsdale and all of Arizona with The Rockwell Group. Content about those areas is a one-off
+  only when a specific client or listing calls for it, not a regular series.
+- Bio wording: "East Valley based, helping clients across Arizona with The Rockwell Group."
+- Don't rewrite past articles, listings, reviews or market reports to fit this; they stay as published.
+
+## Marketing copy rules
+
+No exclamation points. Don't use "dream home", "cozy", "stunning", "hot market", "incredible" or "must-see", and no
+urgency language. No market predictions or future-value claims. Never invent statistics, prices, reviews, sales
+history or personal experience; cite the source and date for any market data. Follow Fair Housing and ADRE rules, and
+don't describe or target people by protected characteristics. Disclose AI-edited photos or virtual staging.
 
 ## Rockwell Group brand (Arizona, 2026-12-24)
 
@@ -52,7 +71,8 @@ and `/areas/*` 301 to the `/neighborhoods` equivalents in `netlify.toml` and `_r
 those rules so old links and search results keep working. Structure:
 
 - `neighborhoods.html` — index, lists every neighborhood grouped by city
-- `neighborhoods/{city}.html` — city overview (San Tan Valley, Florence); carries the shared schema block
+- `neighborhoods/{city}.html` — city overview (San Tan Valley, Florence, plus the East Valley city pages: Queen Creek,
+  Gilbert, Chandler, Mesa, Apache Junction, Coolidge, Casa Grande); carries the shared schema block
 - `neighborhoods/{city}/{slug}.html` — one guide per neighborhood (BreadcrumbList + WebPage + FAQPage
   JSON-LD, not the shared agent block), with a keyless Google Maps embed
 
@@ -67,7 +87,7 @@ Every page shares the same `<nav>` and `<footer>` blocks (copy-pasted per file, 
 
 ## JSON-LD LocalBusiness/RealEstateAgent schema
 
-The same schema block (name, address, credentials, `openingHoursSpecification`, `aggregateRating`, `dateModified`, `author`) is duplicated across index.html, about.html, neighborhoods.html, buyers.html, contact.html, resources.html, reviews.html, sellers.html, neighborhoods/florence.html, and neighborhoods/san-tan-valley.html. Keep these in sync — if you update `aggregateRating`, `dateModified`, or opening hours in one, update all ten. Source `aggregateRating` and `openingHoursSpecification` from Google Business Profile, not guesses.
+The same schema block (name, address, credentials, `openingHoursSpecification`, `aggregateRating`, `dateModified`, `author`) is duplicated across index.html, about.html, neighborhoods.html, buyers.html, contact.html, resources.html, reviews.html, sellers.html, privacy.html, and every `neighborhoods/{city}.html` city page. Keep these in sync — if you update `aggregateRating`, `dateModified`, `areaServed`, or opening hours in one, update them all. Source `aggregateRating` and `openingHoursSpecification` from Google Business Profile, not guesses.
 
 ## Visual system (redesign, 2026-12)
 
